@@ -596,12 +596,14 @@ var mauBangPastel = ['#f0fdf4', '#f0f9ff', '#fff7ed', '#fdf4ff', '#fef2f2', '#fe
 var mauTkbPastel = ['#bbf7d0', '#bae6fd', '#fed7aa', '#f5d0fe', '#fecaca', '#fef08a', '#ddd6fe'];
 
 function getMauNhomBang(nhomNum) {
-    var index = Math.abs(parseInt(nhomNum) || 0) % mauBangPastel.length;
+    var num = parseInt(nhomNum) || 0;
+    var index = Math.abs(num) % mauBangPastel.length;
     return mauBangPastel[index];
 }
 
 function getMauNhomTkb(nhomNum) {
-    var index = Math.abs(parseInt(nhomNum) || 0) % mauTkbPastel.length;
+    var num = parseInt(nhomNum) || 0;
+    var index = Math.abs(num) % mauTkbPastel.length;
     return mauTkbPastel[index];
 }
 
@@ -619,9 +621,7 @@ function toggleKhungBoLoc() {
 }
 
 function layTenNhomCon(mon) {
-    var kyTuCuoi = mon.malop.slice(-1);
-    if (kyTuCuoi === 'A' || kyTuCuoi === 'B' || kyTuCuoi === 'C') return 'NHÓM ' + mon.nhom + kyTuCuoi;
-    return 'NHÓM ' + mon.nhom;
+    return 'NHÓM ' + mon.nhomHienThi;
 }
 
 function docChuoiTKB(chuoiTkb) {
@@ -688,18 +688,22 @@ function khoiTaoBoLoc() {
         var arrP = maLopVal.split('.');
         var khoaHocNum = "Khác";
         var nhomVal = "1";
+        var nhomHienThiVal = "1";
 
         if (arrP.length >= 4) {
             khoaHocNum = arrP[2];
-            // TÁCH NHÓM ĐẦY ĐỦ ĐỂ ĐẢM BẢO CHUẨN DẠNG NHƯ 24.40, 23.38, 25.01
-            nhomVal = arrP[2] + "." + arrP[3];
+            // LOẠI BỎ CÁC KÝ TỰ CHỮ CÁI PHỤ (A, B, C...) Ở CUỐI ĐỂ LẤY SỐ NHÓM CHÍNH
+            var rawNhom = arrP[3].replace(/[A-Za-z]/g, '');
+            nhomVal = arrP[2] + "." + rawNhom;
+            nhomHienThiVal = arrP[3]; // Hiển thị mã đầy đủ trên cột
         }
 
         danhSachMonHoc.push({
             id: i + 1,
             khoa: khoaVal,
             khoaHoc: khoaHocNum,
-            nhom: nhomVal,
+            nhom: nhomVal, // Dùng để gom nhóm chung (24.40, 23.38...)
+            nhomHienThi: nhomHienThiVal, // Dùng để hiển thị ở cột Nhóm
             malop: maLopVal,
             ten: tenVal,
             gv: gvVal,
@@ -957,7 +961,7 @@ function renderDanhSachMon() {
         tr.innerHTML = '<td align="center"><input type="checkbox" ' + isChecked + ' onchange="clickChonMon(' + mon.id + ')"></td>' +
             '<td><font color="#000000">' + mon.ten + '</font></td>' +
             '<td><font color="#000000">' + mon.malop + '</font></td>' +
-            '<td align="center"><font color="#000000"><b>' + mon.nhom + '</b></font></td>' +
+            '<td align="center"><font color="#000000"><b>' + mon.nhomHienThi + '</b></font></td>' +
             '<td><font color="#000000">' + mon.gv + '</font></td>' +
             '<td><font color="#000000">' + (textTkb || '-') + '</font></td>' +
             '<td align="center"><font color="#000000">' + mon.tuan + '</font></td>' +
