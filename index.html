@@ -434,9 +434,9 @@
 
         <div id="noiDungBoLoc">
             <div class="dong-loc">
-                <label class="tieu-de-loc">Chọn Khóa học:</label>
+                <label class="tieu-de-loc">Chọn Khóa/Khoa:</label>
                 <select id="select-khoa" onchange="thayDoiKhoaHoc()" style="padding: 4px 8px; font-weight: bold;">
-                    <option value="">-- Chọn khóa học --</option>
+                    <option value="">-- Chọn Khoa / Khóa --</option>
                 </select>
             </div>
 
@@ -558,9 +558,8 @@
         </div>
     </div>
 
+    <!-- DÙNG NGUYÊN FILE DATA.JS CHỨA ARRAY danhSachLop -->
     <script src="data.js"></script>
-    <script src="magv.js"></script>
-    <script src="giangvien.js"></script>
 
 <script>
 var gioHoc = {
@@ -606,6 +605,7 @@ function layTenNhomCon(mon) {
 
 function docChuoiTKB(chuoiTkb) {
     var danhSachTkb = [];
+    if (!chuoiTkb) return danhSachTkb;
     var cacThu = chuoiTkb.split(';');
     var tenThu = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
 
@@ -631,55 +631,57 @@ function docChuoiTKB(chuoiTkb) {
 }
 
 function rutGonTenMon(tenMon) {
+    if (!tenMon) return "";
     return tenMon.replace("(Blended learning)", "").trim();
 }
 
 function khoiTaoBoLoc() {
-    if (typeof dataGoc === 'undefined') return;
+    // Tự động nhận diện dữ liệu từ danhSachLop hoặc dataGoc
+    var srcData = (typeof danhSachLop !== 'undefined') ? danhSachLop : ((typeof dataGoc !== 'undefined') ? dataGoc : []);
+    if (srcData.length === 0) return;
 
     danhSachMonHoc = [];
     var dsKhoa = [];
 
-    for (var i = 0; i < dataGoc.length; i++) {
-        var item = dataGoc[i];
+    for (var i = 0; i < srcData.length; i++) {
+        var item = srcData[i];
         
-        var khoaThat = parseInt(item.khoa);
-        var nhomThat = parseInt(item.nhom);
+        // Bóc tách thuộc tính theo chuẩn mảng mới
+        var khoaVal = item.khoa || item.khoaHoc || "Khác";
+        var maLopVal = item.maLop || item.malop || "";
+        var tenVal = item.tenHP || item.ten || "";
+        var tuanVal = item.tuanHoc || item.tuan || "-";
+        var tkbVal = item.lichHoc || item.tkb || "";
+        var gvVal = item.giangVien || item.gv || "";
 
-        var tenGV = item.gv;
-        
-        if (typeof mapMaGV !== 'undefined' && mapMaGV[item.gv]) {
-            tenGV = mapMaGV[item.gv];
-        } else if (typeof mapGiangVien !== 'undefined' && mapGiangVien[item.malop]) {
-            tenGV = mapGiangVien[item.malop];
-        }
+        // Bóc tách số nhóm từ ký tự cuối cùng của maLop
+        var arrP = maLopVal.split('.');
+        var nhomVal = parseInt(arrP[arrP.length - 1]) || 1;
 
         danhSachMonHoc.push({
-            id: item.id,
-            khoa: khoaThat,
-            nhom: nhomThat,
-            malop: item.malop,
-            ten: item.ten,
-            sl: item.sl,
-            gv: tenGV,
-            tkbGoc: item.tkb,
-            tuan: item.tuan || "-",
-            lop: item.lop,
-            chiTietTkb: docChuoiTKB(item.tkb),
-            tenChuan: rutGonTenMon(item.ten)
+            id: i + 1,
+            khoa: khoaVal,
+            nhom: nhomVal,
+            malop: maLopVal,
+            ten: tenVal,
+            gv: gvVal,
+            tkbGoc: tkbVal,
+            tuan: tuanVal,
+            chiTietTkb: docChuoiTKB(tkbVal),
+            tenChuan: rutGonTenMon(tenVal)
         });
 
-        if (!isNaN(khoaThat) && dsKhoa.indexOf(khoaThat) === -1) {
-            dsKhoa.push(khoaThat);
+        if (dsKhoa.indexOf(khoaVal) === -1) {
+            dsKhoa.push(khoaVal);
         }
     }
 
-    dsKhoa.sort(function(a, b){ return a - b; });
+    dsKhoa.sort();
 
     var selectKhoa = document.getElementById("select-khoa");
-    selectKhoa.innerHTML = '<option value="">-- Chọn khóa học --</option>';
+    selectKhoa.innerHTML = '<option value="">-- Chọn Khoa / Khóa --</option>';
     for (var k = 0; k < dsKhoa.length; k++) {
-        selectKhoa.innerHTML += '<option value="' + dsKhoa[k] + '">Khóa ' + dsKhoa[k] + '</option>';
+        selectKhoa.innerHTML += '<option value="' + dsKhoa[k] + '">' + dsKhoa[k] + '</option>';
     }
 }
 
@@ -857,11 +859,11 @@ function renderDanhSachMon() {
         var isChecked = isDaChon ? 'checked' : '';
         tr.innerHTML = '<td align="center"><input type="checkbox" ' + isChecked + ' onchange="clickChonMon(' + mon.id + ')"></td>' +
             '<td><font color="#000000">' + mon.ten + '</font></td>' +
-            '<td><font size="2" color="#000000">' + mon.malop + '</font></td>' +
+            '<td><font color="#000000">' + mon.malop + '</font></td>' +
             '<td align="center"><font color="#000000"><b>' + mon.nhom + '</b></font></td>' +
             '<td><font color="#000000">' + mon.gv + '</font></td>' +
-            '<td><font size="1" color="#000000">' + (textTkb || '-') + '</font></td>' +
-            '<td align="center"><font size="1" color="#000000">' + mon.tuan + '</font></td>';
+            '<td><font color="#000000">' + (textTkb || '-') + '</font></td>' +
+            '<td align="center"><font color="#000000">' + mon.tuan + '</font></td>';
 
         bodyDanhSach.appendChild(tr);
     }
