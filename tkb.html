@@ -298,7 +298,8 @@ function timThongTinInDatabase(maLopHp) {
                 return {
                     ten: dataGoc[i].ten,
                     gv: tenGV,
-                    nhom: dataGoc[i].nhom
+                    nhom: dataGoc[i].nhom,
+                    tuan: dataGoc[i].tuan
                 };
             }
         }
@@ -349,6 +350,14 @@ function xuLyParseVaVeTKB() {
         var dbInfo = timThongTinInDatabase(maLopHp);
         var tenMon = dbInfo ? dbInfo.ten : "";
         var giangVien = dbInfo ? dbInfo.gv : "";
+        var tuanHoc = dbInfo ? dbInfo.tuan : "";
+
+        if (!tuanHoc) {
+            var matchTuan = blockText.match(/\s+(\d{1,2}-\d{1,2})\s+/);
+            if (matchTuan) {
+                tuanHoc = matchTuan[1];
+            }
+        }
 
         if (!tenMon || !giangVien) {
             var lines = blockText.split(/[\n\r]+/);
@@ -382,7 +391,8 @@ function xuLyParseVaVeTKB() {
                     thuIndex: tenThuMap[thuStr],
                     tietBD: tietBD,
                     tietKT: tietKT,
-                    phong: phong
+                    phong: phong,
+                    tuan: tuanHoc || ""
                 });
             }
         }
@@ -410,6 +420,7 @@ function xuLyParseVaVeTKB() {
                 '<span>NHÓM ' + item.nhom + '</span><br>' +
                 (item.gv ? '<span>GV: ' + item.gv + '</span><br>' : '') +
                 '<span>' + item.phong + '</span>' +
+                (item.tuan ? '<br><span>Tuần: ' + item.tuan + '</span>' : '') +
                 '</div>';
         }
     }
