@@ -687,11 +687,12 @@ function khoiTaoBoLoc() {
 
         var arrP = maLopVal.split('.');
         var khoaHocNum = "Khác";
-        var nhomVal = 1;
+        var nhomVal = "1";
 
         if (arrP.length >= 4) {
             khoaHocNum = arrP[2];
-            nhomVal = parseInt(arrP[3]) || 1;
+            // TÁCH NHÓM ĐẦY ĐỦ ĐỂ ĐẢM BẢO CHUẨN DẠNG NHƯ 24.40, 23.38, 25.01
+            nhomVal = arrP[2] + "." + arrP[3];
         }
 
         danhSachMonHoc.push({
@@ -797,13 +798,13 @@ function capNhatKhoaHocDuocChon() {
         }
     }
 
-    dsNhom.sort(function(a, b){ return a - b; });
+    dsNhom.sort(function(a, b){ return a.localeCompare(b); });
 
     var htmlCheckbox = '';
     for (var n = 0; n < dsNhom.length; n++) {
-        var nhomNum = dsNhom[n];
+        var nhomStr = dsNhom[n];
         htmlCheckbox += '<label class="item-nhom-checkbox">' +
-            '<input type="checkbox" value="' + nhomNum + '" onchange="capNhatNhomDuocChon()"> Nhóm ' + nhomNum +
+            '<input type="checkbox" value="' + nhomStr + '" onchange="capNhatNhomDuocChon()"> Nhóm ' + nhomStr +
             '</label>';
     }
 
@@ -817,7 +818,7 @@ function capNhatNhomDuocChon() {
     listNhomDuocChon = [];
     var checkboxes = document.querySelectorAll("#container-checkbox-nhom input[type='checkbox']:checked");
     for (var i = 0; i < checkboxes.length; i++) {
-        listNhomDuocChon.push(parseInt(checkboxes[i].value));
+        listNhomDuocChon.push(checkboxes[i].value);
     }
     renderDanhSachMon();
 }
@@ -901,7 +902,7 @@ function renderDanhSachMon() {
 
     danhSachHienThi.sort(function(a, b) {
         if (a.nhom !== b.nhom) {
-            return a.nhom - b.nhom;
+            return a.nhom.localeCompare(b.nhom);
         }
         return a.ten.localeCompare(b.ten);
     });
