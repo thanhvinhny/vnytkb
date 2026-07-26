@@ -216,7 +216,6 @@
             color: #ff0000;
         }
 
-        /* MODAL KHUNG CHUNG */
         .modal-payment, .modal-danh-sach { 
             display: none; 
             position: fixed; 
@@ -357,7 +356,6 @@
             gap: 8px; 
         }
 
-        /* SPINNER LOADING KHU VỰC GIẢ LẬP */
         .spinner, .spinner-lg { 
             border: 2px solid #ccc; 
             border-top: 2px solid #000; 
@@ -472,19 +470,16 @@
         <button class="btn-toggle-bo-loc" id="btnToggleBoLoc" onclick="toggleKhungBoLoc()">▲ Thu gọn</button>
 
         <div id="noiDungBoLoc">
-            <!-- 1. CHỌN KHOA -->
             <div class="dong-loc">
                 <label class="tieu-de-loc">Chọn Khoa:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa"></div>
             </div>
 
-            <!-- 2. CHỌN KHÓA -->
             <div class="dong-loc" id="khu-vuc-khoa-hoc" style="display: none;">
                 <label class="tieu-de-loc">Chọn Khóa:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa-hoc"></div>
             </div>
 
-            <!-- 3. CHỌN NHÓM -->
             <div class="dong-loc" id="khu-vuc-nhom" style="display: none;">
                 <label class="tieu-de-loc">Chọn Nhóm:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-nhom"></div>
@@ -537,7 +532,6 @@
         </div>
     </div>
 
-    <!-- MODAL GIẢ VỜ TẢI DANH SÁCH SINH VIÊN -->
     <div class="modal-danh-sach" id="danhSachModal">
         <div class="modal-content-ds">
             <span class="close-modal-btn" onclick="closeDanhSachModal()">&times;</span>
@@ -567,7 +561,6 @@
         </div>
     </div>
 
-    <!-- MODAL THANH TOÁN PREMIUM -->
     <div class="modal-payment" id="paymentModal">
         <div class="modal-content">
             <span class="close-modal-btn" onclick="closePaymentModal()">&times;</span>
@@ -635,7 +628,6 @@
         </div>
     </div>
 
-    <!-- DÙNG FILE DATA.JS CHỨA MẢNG danhSachLop -->
     <script src="data.js"></script>
 
 <script>
@@ -822,24 +814,24 @@ function capNhatKhoaDuocChon() {
 
     var htmlKhoaHoc = '';
     for (var k = 0; k < dsKhoaHoc.length; k++) {
+        var isChecked = (listKhoaHocDuocChon.indexOf(dsKhoaHoc[k]) !== -1) ? 'checked' : '';
         htmlKhoaHoc += '<label class="item-nhom-checkbox">' +
-            '<input type="checkbox" value="' + dsKhoaHoc[k] + '" onchange="capNhatKhoaHocDuocChon()"> Khóa ' + dsKhoaHoc[k] +
+            '<input type="checkbox" value="' + dsKhoaHoc[k] + '" ' + isChecked + ' onchange="capNhatKhoaHocDuocChon()"> Khóa ' + dsKhoaHoc[k] +
             '</label>';
     }
 
     containerKhoaHoc.innerHTML = htmlKhoaHoc;
     khuVucKhoaHoc.style.display = "flex";
-    khuVucNhom.style.display = "none";
-    listKhoaHocDuocChon = [];
-    listNhomDuocChon = [];
-    renderDanhSachMon();
+    
+    // Tự động làm mới danh sách nhóm để giữ trạng thái đã chọn
+    capNhatKhoaHocDuocChon();
 }
 
 function capNhatKhoaHocDuocChon() {
     listKhoaHocDuocChon = [];
-    var checkboxes = document.querySelectorAll("#container-checkbox-khoa-hoc input[type='checkbox']:checked");
-    for (var i = 0; i < checkboxes.length; i++) {
-        listKhoaHocDuocChon.push(checkboxes[i].value);
+    var checkboxesKH = document.querySelectorAll("#container-checkbox-khoa-hoc input[type='checkbox']:checked");
+    for (var i = 0; i < checkboxesKH.length; i++) {
+        listKhoaHocDuocChon.push(checkboxesKH[i].value);
     }
 
     var khuVucNhom = document.getElementById("khu-vuc-nhom");
@@ -847,7 +839,6 @@ function capNhatKhoaHocDuocChon() {
 
     if (listKhoaHocDuocChon.length === 0) {
         khuVucNhom.style.display = "none";
-        listNhomDuocChon = [];
         renderDanhSachMon();
         return;
     }
@@ -866,15 +857,18 @@ function capNhatKhoaHocDuocChon() {
     var htmlCheckbox = '';
     for (var n = 0; n < dsNhom.length; n++) {
         var nhomStr = dsNhom[n];
+        // GIỮ TRẠNG THÁI TÍCH CHỌN CỦA NHÓM NẾU ĐÃ CHỌN TRƯỚC ĐÓ
+        var isChecked = (listNhomDuocChon.indexOf(nhomStr) !== -1) ? 'checked' : '';
         htmlCheckbox += '<label class="item-nhom-checkbox">' +
-            '<input type="checkbox" value="' + nhomStr + '" onchange="capNhatNhomDuocChon()"> Nhóm ' + nhomStr +
+            '<input type="checkbox" value="' + nhomStr + '" ' + isChecked + ' onchange="capNhatNhomDuocChon()"> Nhóm ' + nhomStr +
             '</label>';
     }
 
     containerNhom.innerHTML = htmlCheckbox;
     khuVucNhom.style.display = "flex";
-    listNhomDuocChon = [];
-    renderDanhSachMon();
+    
+    // Đọc lại những nhóm thực tế đang được tích trên giao diện
+    capNhatNhomDuocChon();
 }
 
 function capNhatNhomDuocChon() {
@@ -1039,7 +1033,6 @@ function clickChonMon(idMon) {
     renderTKB();
 }
 
-// XỬ LÝ SỰ KIỆN GIẢ VỜ TẢI DANH SÁCH 1.5S RỒI CHUYỂN SANG KHU VỰC PREMIUM
 function giaVoXemDanhSach() {
     document.getElementById("danhSachModal").style.display = "flex";
     if (timerLoadingDanhSach) clearTimeout(timerLoadingDanhSach);
