@@ -434,19 +434,19 @@
         <button class="btn-toggle-bo-loc" id="btnToggleBoLoc" onclick="toggleKhungBoLoc()">▲ Thu gọn</button>
 
         <div id="noiDungBoLoc">
-            <!-- 1. CHỌN KHOA (CHECKBOX MULTI-SELECT) -->
+            <!-- 1. CHỌN KHOA -->
             <div class="dong-loc">
                 <label class="tieu-de-loc">Chọn Khoa:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa"></div>
             </div>
 
-            <!-- 2. CHỌN KHÓA (CHECKBOX MULTI-SELECT) -->
+            <!-- 2. CHỌN KHÓA -->
             <div class="dong-loc" id="khu-vuc-khoa-hoc" style="display: none;">
                 <label class="tieu-de-loc">Chọn Khóa:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa-hoc"></div>
             </div>
 
-            <!-- 3. CHỌN NHÓM (CHECKBOX MULTI-SELECT) -->
+            <!-- 3. CHỌN NHÓM -->
             <div class="dong-loc" id="khu-vuc-nhom" style="display: none;">
                 <label class="tieu-de-loc">Chọn Nhóm:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-nhom"></div>
@@ -565,7 +565,7 @@
         </div>
     </div>
 
-    <!-- DÙNG NGUYÊN FILE DATA.JS CHỨA MẢNG danhSachLop -->
+    <!-- DÙNG FILE DATA.JS CHỨA MẢNG danhSachLop -->
     <script src="data.js"></script>
 
 <script>
@@ -613,27 +613,40 @@ function layTenNhomCon(mon) {
     return 'NHÓM ' + mon.nhom;
 }
 
+// BÓC TÁCH LỊCH HỌC VÀ NHẬN DIỆN CHÍNH XÁC THỨ
 function docChuoiTKB(chuoiTkb) {
     var danhSachTkb = [];
     if (!chuoiTkb) return danhSachTkb;
+
+    var tenThuMap = {
+        "Thứ 2": 0, "Thứ 3": 1, "Thứ 4": 2, "Thứ 5": 3, "Thứ 6": 4, "Thứ 7": 5
+    };
+
     var cacThu = chuoiTkb.split(';');
-    var tenThu = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
 
     for (var i = 0; i < cacThu.length; i++) {
-        var noidung = cacThu[i];
-        if (noidung && noidung.trim() !== '' && i < 6) {
-            var cat = noidung.split(',');
-            var tiet = cat[0];
-            var phong = cat[1] || "";
-            if (tiet) {
-                var gio = tiet.split('-');
-                danhSachTkb.push({
-                    thuIndex: i,
-                    tietBD: parseInt(gio[0]),
-                    tietKT: parseInt(gio[1]),
-                    phongHoc: phong,
-                    textHienThi: tenThu[i] + " (" + gio[0] + "-" + gio[1] + ") " + phong
-                });
+        var noidung = cacThu[i].trim();
+        if (noidung) {
+            var cat = noidung.split(':');
+            if (cat.length >= 2) {
+                var thuStr = cat[0].trim();
+                var conLai = cat[1].trim().split(',');
+                var tietStr = conLai[0].trim();
+                var phong = conLai[1] ? conLai[1].trim() : "";
+
+                if (tietStr) {
+                    var gio = tietStr.split('-');
+                    var thuIdx = tenThuMap[thuStr] !== undefined ? tenThuMap[thuStr] : 0;
+
+                    danhSachTkb.push({
+                        thuIndex: thuIdx,
+                        thuText: thuStr,
+                        tietBD: parseInt(gio[0]),
+                        tietKT: parseInt(gio[1]),
+                        phongHoc: phong,
+                        textHienThi: thuStr + " (" + gio[0] + "-" + gio[1] + ") " + phong
+                    });
+                }
             }
         }
     }
@@ -702,7 +715,6 @@ function khoiTaoBoLoc() {
     containerKhoa.innerHTML = htmlKhoa;
 }
 
-// CẬP NHẬT DANH SÁCH KHOA ĐƯỢC CHỌN (MULTI-SELECT)
 function capNhatKhoaDuocChon() {
     listKhoaDuocChon = [];
     var checkboxes = document.querySelectorAll("#container-checkbox-khoa input[type='checkbox']:checked");
@@ -749,7 +761,6 @@ function capNhatKhoaDuocChon() {
     renderDanhSachMon();
 }
 
-// CẬP NHẬT DANH SÁCH KHÓA ĐƯỢC CHỌN (MULTI-SELECT)
 function capNhatKhoaHocDuocChon() {
     listKhoaHocDuocChon = [];
     var checkboxes = document.querySelectorAll("#container-checkbox-khoa-hoc input[type='checkbox']:checked");
@@ -878,7 +889,6 @@ function renderDanhSachMon() {
         }
     }
 
-    // SẮP XẾP TẤT CẢ MÔN HỌC THEO SỐ NHÓM TĂNG DẦN (1, 2, 3...) ĐỂ GOM NHÓM ĐÚNG LÊN ĐẦU
     danhSachHienThi.sort(function(a, b) {
         if (a.nhom !== b.nhom) {
             return a.nhom - b.nhom;
