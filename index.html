@@ -451,12 +451,13 @@
         <table border="1" cellpadding="3" cellspacing="0" width="100%" bgcolor="#FFFFFF" bordercolor="#000000">
             <thead>
                 <tr bgcolor="#E0E0E0">
-                    <th width="5%">Chọn</th>
-                    <th width="28%">Tên Môn Học</th>
-                    <th width="22%">Mã Lớp HP</th>
-                    <th width="6%">Nhóm</th>
-                    <th width="19%">Giảng Viên</th>
-                    <th width="20%">TKB</th>
+                    <th width="4%">Chọn</th>
+                    <th width="24%">Tên Môn Học</th>
+                    <th width="20%">Mã Lớp HP</th>
+                    <th width="5%">Nhóm</th>
+                    <th width="17%">Giảng Viên</th>
+                    <th width="18%">TKB</th>
+                    <th width="12%">Tuần Học</th>
                 </tr>
             </thead>
             <tbody id="body-danh-sach"></tbody>
@@ -662,7 +663,7 @@ function khoiTaoBoLoc() {
             sl: item.sl,
             gv: tenGV,
             tkbGoc: item.tkb,
-            tuan: item.tuan,
+            tuan: item.tuan || "-",
             lop: item.lop,
             chiTietTkb: docChuoiTKB(item.tkb),
             tenChuan: rutGonTenMon(item.ten)
@@ -823,7 +824,7 @@ function renderDanhSachMon() {
             currentNhom = mon.nhom;
             var trNhom = document.createElement('tr');
             trNhom.className = 'header-nhom';
-            trNhom.innerHTML = '<td colspan="6" align="center">NHÓM ' + currentNhom + '</td>';
+            trNhom.innerHTML = '<td colspan="7" align="center">NHÓM ' + currentNhom + '</td>';
             bodyDanhSach.appendChild(trNhom);
         }
 
@@ -859,7 +860,8 @@ function renderDanhSachMon() {
             '<td><font size="2" color="#000000">' + mon.malop + '</font></td>' +
             '<td align="center"><font color="#000000"><b>' + mon.nhom + '</b></font></td>' +
             '<td><font color="#000000">' + mon.gv + '</font></td>' +
-            '<td><font size="1" color="#000000">' + (textTkb || '-') + '</font></td>';
+            '<td><font size="1" color="#000000">' + (textTkb || '-') + '</font></td>' +
+            '<td align="center"><font size="1" color="#000000">' + mon.tuan + '</font></td>';
 
         bodyDanhSach.appendChild(tr);
     }
