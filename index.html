@@ -48,7 +48,7 @@
         .dong-loc {
             margin-bottom: 6px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             flex-wrap: wrap;
             gap: 10px;
         }
@@ -56,13 +56,14 @@
         .dong-loc label.tieu-de-loc {
             font-weight: bold;
             min-width: 100px;
+            margin-top: 5px;
         }
 
         .danh-sach-checkbox-nhom {
             display: flex;
             flex-wrap: wrap;
             gap: 8px 15px;
-            max-height: 120px;
+            max-height: 100px;
             overflow-y: auto;
             border: 1px solid #ccc;
             padding: 5px 8px;
@@ -433,23 +434,19 @@
         <button class="btn-toggle-bo-loc" id="btnToggleBoLoc" onclick="toggleKhungBoLoc()">▲ Thu gọn</button>
 
         <div id="noiDungBoLoc">
-            <!-- 1. CHỌN KHOA -->
+            <!-- 1. CHỌN KHOA (CHECKBOX MULTI-SELECT) -->
             <div class="dong-loc">
                 <label class="tieu-de-loc">Chọn Khoa:</label>
-                <select id="select-khoa" onchange="thayDoiKhoa()" style="padding: 4px 8px; font-weight: bold;">
-                    <option value="">-- Chọn Khoa --</option>
-                </select>
+                <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa"></div>
             </div>
 
-            <!-- 2. CHỌN KHÓA -->
+            <!-- 2. CHỌN KHÓA (CHECKBOX MULTI-SELECT) -->
             <div class="dong-loc" id="khu-vuc-khoa-hoc" style="display: none;">
-                <label class="tieu-de-loc">Chọn Khóa học:</label>
-                <select id="select-khoa-hoc" onchange="thayDoiKhoaHoc()" style="padding: 4px 8px; font-weight: bold;">
-                    <option value="">-- Chọn Khóa --</option>
-                </select>
+                <label class="tieu-de-loc">Chọn Khóa:</label>
+                <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa-hoc"></div>
             </div>
 
-            <!-- 3. CHỌN NHÓM -->
+            <!-- 3. CHỌN NHÓM (CHECKBOX MULTI-SELECT) -->
             <div class="dong-loc" id="khu-vuc-nhom" style="display: none;">
                 <label class="tieu-de-loc">Chọn Nhóm:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-nhom"></div>
@@ -568,7 +565,7 @@
         </div>
     </div>
 
-    <!-- DÙNG FILE DATA.JS CHỨA MẢNG danhSachLop -->
+    <!-- DÙNG NGUYÊN FILE DATA.JS CHỨA MẢNG danhSachLop -->
     <script src="data.js"></script>
 
 <script>
@@ -579,6 +576,9 @@ var gioHoc = {
 
 var danhSachMonHoc = [];
 var listIdDaChon = [];
+
+var listKhoaDuocChon = [];
+var listKhoaHocDuocChon = [];
 var listNhomDuocChon = [];
 
 var mauBangPastel = ['#f0fdf4', '#f0f9ff', '#fff7ed', '#fdf4ff', '#fef2f2', '#fefce8', '#f5f3ff'];
@@ -662,14 +662,13 @@ function khoiTaoBoLoc() {
         var tkbVal = item.lichHoc || item.tkb || "";
         var gvVal = item.giangVien || item.gv || "";
 
-        // Bóc tách Khóa (ví dụ 0130221.2610.25.01 => Khóa là 25)
         var arrP = maLopVal.split('.');
         var khoaHocNum = "Khác";
         var nhomVal = 1;
 
         if (arrP.length >= 4) {
-            khoaHocNum = arrP[2]; // Số khóa (25, 24, 23...)
-            nhomVal = parseInt(arrP[3]) || 1; // Số nhóm (01 -> 1, 02 -> 2...)
+            khoaHocNum = arrP[2];
+            nhomVal = parseInt(arrP[3]) || 1;
         }
 
         danhSachMonHoc.push({
@@ -693,23 +692,32 @@ function khoiTaoBoLoc() {
 
     dsKhoa.sort();
 
-    var selectKhoa = document.getElementById("select-khoa");
-    selectKhoa.innerHTML = '<option value="">-- Chọn Khoa --</option>';
+    var containerKhoa = document.getElementById("container-checkbox-khoa");
+    var htmlKhoa = '';
     for (var k = 0; k < dsKhoa.length; k++) {
-        selectKhoa.innerHTML += '<option value="' + dsKhoa[k] + '">' + dsKhoa[k] + '</option>';
+        htmlKhoa += '<label class="item-nhom-checkbox">' +
+            '<input type="checkbox" value="' + dsKhoa[k] + '" onchange="capNhatKhoaDuocChon()"> ' + dsKhoa[k] +
+            '</label>';
     }
+    containerKhoa.innerHTML = htmlKhoa;
 }
 
-// XỬ LÝ SỰ KIỆN KHI CHỌN KHOA -> ĐỔ RA CÁC KHÓA HỌC DỰA TRÊN KHOA ĐÓ
-function thayDoiKhoa() {
-    var khoaDaChon = document.getElementById("select-khoa").value;
+// CẬP NHẬT DANH SÁCH KHOA ĐƯỢC CHỌN (MULTI-SELECT)
+function capNhatKhoaDuocChon() {
+    listKhoaDuocChon = [];
+    var checkboxes = document.querySelectorAll("#container-checkbox-khoa input[type='checkbox']:checked");
+    for (var i = 0; i < checkboxes.length; i++) {
+        listKhoaDuocChon.push(checkboxes[i].value);
+    }
+
     var khuVucKhoaHoc = document.getElementById("khu-vuc-khoa-hoc");
-    var selectKhoaHoc = document.getElementById("select-khoa-hoc");
+    var containerKhoaHoc = document.getElementById("container-checkbox-khoa-hoc");
     var khuVucNhom = document.getElementById("khu-vuc-nhom");
 
-    if (!khoaDaChon) {
+    if (listKhoaDuocChon.length === 0) {
         khuVucKhoaHoc.style.display = "none";
         khuVucNhom.style.display = "none";
+        listKhoaHocDuocChon = [];
         listNhomDuocChon = [];
         renderDanhSachMon();
         return;
@@ -717,7 +725,7 @@ function thayDoiKhoa() {
 
     var dsKhoaHoc = [];
     for (var i = 0; i < danhSachMonHoc.length; i++) {
-        if (danhSachMonHoc[i].khoa === khoaDaChon) {
+        if (listKhoaDuocChon.indexOf(danhSachMonHoc[i].khoa) !== -1) {
             if (dsKhoaHoc.indexOf(danhSachMonHoc[i].khoaHoc) === -1) {
                 dsKhoaHoc.push(danhSachMonHoc[i].khoaHoc);
             }
@@ -726,25 +734,33 @@ function thayDoiKhoa() {
 
     dsKhoaHoc.sort(function(a, b){ return b - a; });
 
-    selectKhoaHoc.innerHTML = '<option value="">-- Chọn Khóa --</option>';
+    var htmlKhoaHoc = '';
     for (var k = 0; k < dsKhoaHoc.length; k++) {
-        selectKhoaHoc.innerHTML += '<option value="' + dsKhoaHoc[k] + '">Khóa ' + dsKhoaHoc[k] + '</option>';
+        htmlKhoaHoc += '<label class="item-nhom-checkbox">' +
+            '<input type="checkbox" value="' + dsKhoaHoc[k] + '" onchange="capNhatKhoaHocDuocChon()"> Khóa ' + dsKhoaHoc[k] +
+            '</label>';
     }
 
+    containerKhoaHoc.innerHTML = htmlKhoaHoc;
     khuVucKhoaHoc.style.display = "flex";
     khuVucNhom.style.display = "none";
+    listKhoaHocDuocChon = [];
     listNhomDuocChon = [];
     renderDanhSachMon();
 }
 
-// XỬ LÝ SỰ KIỆN KHI CHỌN KHÓA HỌC -> ĐỔ RA CHECKBOX NHÓM DỰA TRÊN KHOA VÀ KHÓA ĐÃ CHỌN
-function thayDoiKhoaHoc() {
-    var khoaDaChon = document.getElementById("select-khoa").value;
-    var khoaHocDaChon = document.getElementById("select-khoa-hoc").value;
+// CẬP NHẬT DANH SÁCH KHÓA ĐƯỢC CHỌN (MULTI-SELECT)
+function capNhatKhoaHocDuocChon() {
+    listKhoaHocDuocChon = [];
+    var checkboxes = document.querySelectorAll("#container-checkbox-khoa-hoc input[type='checkbox']:checked");
+    for (var i = 0; i < checkboxes.length; i++) {
+        listKhoaHocDuocChon.push(checkboxes[i].value);
+    }
+
     var khuVucNhom = document.getElementById("khu-vuc-nhom");
     var containerNhom = document.getElementById("container-checkbox-nhom");
 
-    if (!khoaHocDaChon) {
+    if (listKhoaHocDuocChon.length === 0) {
         khuVucNhom.style.display = "none";
         listNhomDuocChon = [];
         renderDanhSachMon();
@@ -753,7 +769,7 @@ function thayDoiKhoaHoc() {
 
     var dsNhom = [];
     for (var i = 0; i < danhSachMonHoc.length; i++) {
-        if (danhSachMonHoc[i].khoa === khoaDaChon && danhSachMonHoc[i].khoaHoc == khoaHocDaChon) {
+        if (listKhoaDuocChon.indexOf(danhSachMonHoc[i].khoa) !== -1 && listKhoaHocDuocChon.indexOf(danhSachMonHoc[i].khoaHoc) !== -1) {
             if (dsNhom.indexOf(danhSachMonHoc[i].nhom) === -1) {
                 dsNhom.push(danhSachMonHoc[i].nhom);
             }
@@ -763,7 +779,6 @@ function thayDoiKhoaHoc() {
     dsNhom.sort(function(a, b){ return a - b; });
 
     var htmlCheckbox = '';
-    listNhomDuocChon = []; 
     for (var n = 0; n < dsNhom.length; n++) {
         var nhomNum = dsNhom[n];
         htmlCheckbox += '<label class="item-nhom-checkbox">' +
@@ -773,6 +788,7 @@ function thayDoiKhoaHoc() {
 
     containerNhom.innerHTML = htmlCheckbox;
     khuVucNhom.style.display = "flex";
+    listNhomDuocChon = [];
     renderDanhSachMon();
 }
 
@@ -848,25 +864,21 @@ function renderTKB() {
     }
 }
 
-// XỬ LÝ GOM NHÓM HIỂN THỊ CHUẨN TRONG BẢNG MÔN HỌC
 function renderDanhSachMon() {
     var bodyDanhSach = document.getElementById('body-danh-sach');
     bodyDanhSach.innerHTML = '';
 
-    var khoaDaChon = document.getElementById("select-khoa").value;
-    var khoaHocDaChon = document.getElementById("select-khoa-hoc").value;
-
     var danhSachHienThi = [];
-    if (khoaDaChon && khoaHocDaChon && listNhomDuocChon.length > 0) {
+    if (listKhoaDuocChon.length > 0 && listKhoaHocDuocChon.length > 0 && listNhomDuocChon.length > 0) {
         for (var i = 0; i < danhSachMonHoc.length; i++) {
             var mon = danhSachMonHoc[i];
-            if (mon.khoa === khoaDaChon && mon.khoaHoc == khoaHocDaChon && listNhomDuocChon.indexOf(mon.nhom) !== -1) {
+            if (listKhoaDuocChon.indexOf(mon.khoa) !== -1 && listKhoaHocDuocChon.indexOf(mon.khoaHoc) !== -1 && listNhomDuocChon.indexOf(mon.nhom) !== -1) {
                 danhSachHienThi.push(mon);
             }
         }
     }
 
-    // SẮP XẾP MÔN HỌC THEO THỨ TỰ SỐ NHÓM (1, 2, 3...) ĐỂ KHÔNG BỊ TÁCH LẺ
+    // SẮP XẾP TẤT CẢ MÔN HỌC THEO SỐ NHÓM TĂNG DẦN (1, 2, 3...) ĐỂ GOM NHÓM ĐÚNG LÊN ĐẦU
     danhSachHienThi.sort(function(a, b) {
         if (a.nhom !== b.nhom) {
             return a.nhom - b.nhom;
