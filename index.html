@@ -206,6 +206,16 @@
             color: #000000;
         }
 
+        .btn-xem-ds {
+            color: #0000ff;
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .btn-xem-ds:hover {
+            color: #ff0000;
+        }
+
         .modal-payment { 
             display: none; 
             position: fixed; 
@@ -459,12 +469,13 @@
             <thead>
                 <tr bgcolor="#E0E0E0">
                     <th width="4%">Chọn</th>
-                    <th width="24%">Tên Môn Học</th>
-                    <th width="20%">Mã Lớp HP</th>
+                    <th width="22%">Tên Môn Học</th>
+                    <th width="18%">Mã Lớp HP</th>
                     <th width="5%">Nhóm</th>
-                    <th width="17%">Giảng Viên</th>
-                    <th width="18%">TKB</th>
-                    <th width="12%">Tuần Học</th>
+                    <th width="16%">Giảng Viên</th>
+                    <th width="17%">TKB</th>
+                    <th width="10%">Tuần Học</th>
+                    <th width="8%">DS</th>
                 </tr>
             </thead>
             <tbody id="body-danh-sach"></tbody>
@@ -613,7 +624,6 @@ function layTenNhomCon(mon) {
     return 'NHÓM ' + mon.nhom;
 }
 
-// BÓC TÁCH LỊCH HỌC VÀ NHẬN DIỆN CHÍNH XÁC THỨ
 function docChuoiTKB(chuoiTkb) {
     var danhSachTkb = [];
     if (!chuoiTkb) return danhSachTkb;
@@ -912,7 +922,7 @@ function renderDanhSachMon() {
             currentNhom = mon.nhom;
             var trNhom = document.createElement('tr');
             trNhom.className = 'header-nhom';
-            trNhom.innerHTML = '<td colspan="7" align="center">NHÓM ' + currentNhom + '</td>';
+            trNhom.innerHTML = '<td colspan="8" align="center">NHÓM ' + currentNhom + '</td>';
             bodyDanhSach.appendChild(trNhom);
         }
 
@@ -949,7 +959,8 @@ function renderDanhSachMon() {
             '<td align="center"><font color="#000000"><b>' + mon.nhom + '</b></font></td>' +
             '<td><font color="#000000">' + mon.gv + '</font></td>' +
             '<td><font color="#000000">' + (textTkb || '-') + '</font></td>' +
-            '<td align="center"><font color="#000000">' + mon.tuan + '</font></td>';
+            '<td align="center"><font color="#000000">' + mon.tuan + '</font></td>' +
+            '<td align="center"><span class="btn-xem-ds" onclick="openFeaturesModal()">xem</span></td>';
 
         bodyDanhSach.appendChild(tr);
     }
