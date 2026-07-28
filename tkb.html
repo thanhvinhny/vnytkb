@@ -316,13 +316,13 @@ var gioHoc = {
 };
 
 var gioBatDauTiet = {
-    1: "07:00", 2: "08:00", 3: "09:00", 4: "10:00", 5: "11:00",
-    6: "12:30", 7: "13:30", 8: "14:30", 9: "15:30", 10: "16:30"
+    1: {h: 7, m: 0}, 2: {h: 8, m: 0}, 3: {h: 9, m: 0}, 4: {h: 10, m: 0}, 5: {h: 11, m: 0},
+    6: {h: 12, m: 30}, 7: {h: 13, m: 30}, 8: {h: 14, m: 30}, 9: {h: 15, m: 30}, 10: {h: 16, m: 30}
 };
 
 var gioKetThucTiet = {
-    1: "07:50", 2: "08:50", 3: "09:50", 4: "10:50", 5: "11:50",
-    6: "13:20", 7: "14:20", 8: "15:20", 9: "16:20", 10: "17:20"
+    1: {h: 7, m: 50}, 2: {h: 8, m: 50}, 3: {h: 9, m: 50}, 4: {h: 10, m: 50}, 5: {h: 11, m: 50},
+    6: {h: 13, m: 20}, 7: {h: 14, m: 20}, 8: {h: 15, m: 20}, 9: {h: 16, m: 20}, 10: {h: 17, m: 20}
 };
 
 var mauTkbPastel = ['#fecaca', '#fed7aa', '#fef08a', '#bbf7d0', '#bae6fd', '#ddd6fe', '#f5d0fe'];
@@ -576,13 +576,14 @@ function parseDanhSachTuan(chuoiTuan) {
     return result;
 }
 
+// XÁC ĐỊNH MẶC ĐỊNH NGÀY THỨ 2 TUẦN 1
 function layNgayMacDinhTuan1() {
-    var defaultDate = new Date(2026, 7, 10);
+    var defaultDate = new Date(2026, 7, 10); // Ngày 10 tháng 8 năm 2026
     if (typeof lichTuan !== 'undefined' && lichTuan["2026-2027"]) {
         var t1 = lichTuan["2026-2027"].find(function(item) { return item.tuan == 1; });
         if (t1 && t1.ngayBatDau) {
             var p = t1.ngayBatDau.split('-');
-            defaultDate = new Date(p[2], p[1] - 1, p[0]);
+            defaultDate = new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
         }
     }
     return defaultDate;
@@ -602,29 +603,44 @@ function thucHienXuatCalendar(type) {
 
         for (var j = 0; j < dsTuan.length; j++) {
             var weekNum = dsTuan[j];
-            var ngayHoc = new Date(baseMonday);
+            
+            // Tính chính xác ngày học = Ngày Thứ 2 Tuần 1 + số tuần chênh lệch + số ngày thứ trong tuần
+            var ngayHoc = new Date(baseMonday.getFullYear(), baseMonday.getMonth(), baseMonday.getDate());
             ngayHoc.setDate(baseMonday.getDate() + (weekNum - 1) * 7 + item.thuIndex);
 
-            var strYear = ngayHoc.getFullYear();
-            var strMonth = String(ngayHoc.getMonth() + 1).padStart(2, '0');
-            var strDay = String(ngayHoc.getDate()).padStart(2, '0');
+            var startHourInfo = gioBatDauTiet[item.tietBD] || {h: 7, m: 0};
+            var endHourInfo = gioKetThucTiet[item.tietKT] || {h: 11, m: 50};
 
-            var timeStartStr = gioBatDauTiet[item.tietBD] || "07:00";
-            var timeEndStr = gioKetThucTiet[item.tietKT] || "11:50";
+            var dStart = new Date(ngayHoc.getFullYear(), ngayHoc.getMonth(), ngayHoc.getDate(), startHourInfo.h, startHourInfo.m, 0);
+            var dEnd = new Date(ngayHoc.getFullYear(), ngayHoc.getMonth(), ngayHoc.getDate(), endHourInfo.h, endHourInfo.m, 0);
 
             var summary = item.tenMon + " (Nhóm " + item.nhom + ")";
             var description = "Mã lớp HP: " + item.maLopHp + "\\n" + (item.gv ? "Giảng viên: " + item.gv : "");
             var location = item.phong;
 
+            // Format cho CSV Google: MM/DD/YYYY
+            var csvMonth = String(ngayHoc.getMonth() + 1).padStart(2, '0');
+            var csvDay = String(ngayHoc.getDate()).padStart(2, '0');
+            var csvYear = ngayHoc.getFullYear();
+            var csvDateStr = csvMonth + "/" + csvDay + "/" + csvYear;
+
+            // Format giờ cho CSV Google: HH:MM AM/PM
+            var formatTime12 = function(h, m) {
+                var ampm = h >= 12 ? 'PM' : 'AM';
+                var h12 = h % 12;
+                h12 = h12 ? h12 : 12;
+                return String(h12).padStart(2, '0') + ":" + String(m).padStart(2, '0') + " " + ampm;
+            };
+
             events.push({
                 summary: summary,
                 description: description,
                 location: location,
-                dateStr: strYear + "-" + strMonth + "-" + strDay,
-                timeStart: timeStartStr,
-                timeEnd: timeEndStr,
-                startDateObj: new Date(strYear, ngayHoc.getMonth(), strDay, timeStartStr.split(':')[0], timeStartStr.split(':')[1]),
-                endDateObj: new Date(strYear, ngayHoc.getMonth(), strDay, timeEndStr.split(':')[0], timeEndStr.split(':')[1])
+                csvDateStr: csvDateStr,
+                csvTimeStart: formatTime12(startHourInfo.h, startHourInfo.m),
+                csvTimeEnd: formatTime12(endHourInfo.h, endHourInfo.m),
+                startDateObj: dStart,
+                endDateObj: dEnd
             });
         }
     }
@@ -646,7 +662,8 @@ function thucHienXuatCalendar(type) {
 function xuatFileICS(events) {
     var icsContent = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//VDUT TKB Generator//VI\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-TIMEZONE:Asia/Ho_Chi_Minh\r\n";
 
-    function formatICSDate(d) {
+    // Định dạng ngày giờ dạng địa phương không dùng hậu tố Z để tránh bị nhảy múi giờ
+    function formatICSDateLocal(d) {
         var yyyy = d.getFullYear();
         var mm = String(d.getMonth() + 1).padStart(2, '0');
         var dd = String(d.getDate()).padStart(2, '0');
@@ -662,19 +679,19 @@ function xuatFileICS(events) {
         icsContent += "SUMMARY:" + ev.summary + "\r\n";
         icsContent += "DESCRIPTION:" + ev.description + "\r\n";
         icsContent += "LOCATION:" + ev.location + "\r\n";
-        icsContent += "DTSTART;TZID=Asia/Ho_Chi_Minh:" + formatICSDate(ev.startDateObj) + "\r\n";
-        icsContent += "DTEND;TZID=Asia/Ho_Chi_Minh:" + formatICSDate(ev.endDateObj) + "\r\n";
+        icsContent += "DTSTART;TZID=Asia/Ho_Chi_Minh:" + formatICSDateLocal(ev.startDateObj) + "\r\n";
+        icsContent += "DTEND;TZID=Asia/Ho_Chi_Minh:" + formatICSDateLocal(ev.endDateObj) + "\r\n";
         icsContent += "STATUS:CONFIRMED\r\n";
         icsContent += "END:VEVENT\r\n";
     }
 
     icsContent += "END:VCALENDAR";
 
-    // ĐỔI TÊN FILE MẶC ĐỊNH
     downloadFile(icsContent, "VDUTtkb_20262027.ics", "text/calendar;charset=utf-8");
 }
 
 function xuatFileCSV(events) {
+    // Chuẩn cột Header của Google Calendar
     var csvContent = "\uFEFFSubject,Start Date,Start Time,End Date,End Time,Description,Location\n";
 
     for (var i = 0; i < events.length; i++) {
@@ -685,16 +702,15 @@ function xuatFileCSV(events) {
 
         csvContent += [
             sumClean,
-            ev.dateStr,
-            ev.timeStart,
-            ev.dateStr,
-            ev.timeEnd,
+            ev.csvDateStr,
+            ev.csvTimeStart,
+            ev.csvDateStr,
+            ev.csvTimeEnd,
             descClean,
             locClean
         ].join(",") + "\n";
     }
 
-    // ĐỔI TÊN FILE MẶC ĐỊNH
     downloadFile(csvContent, "VDUTtkb_20262027.csv", "text/csv;charset=utf-8");
 }
 
