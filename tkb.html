@@ -11,6 +11,7 @@
             color: #000000;
             margin: 10px;
             font-size: 13px;
+            position: relative;
         }
 
         h2 {
@@ -18,6 +19,21 @@
             color: #000000;
             margin: 5px 0 15px 0;
             text-transform: uppercase;
+        }
+
+        /* KHU VỰC HIỂN THỊ TUẦN HỌC HIỆN TẠI TẠI GÓC TRÊN BÊN PHẢI */
+        .hien-thi-tuan-hien-tai {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-weight: bold;
+            font-size: 12px;
+            color: #000000;
+            background-color: #f0f0f0;
+            border: 1px solid #000000;
+            padding: 4px 10px;
+            border-radius: 4px;
+            z-index: 100;
         }
 
         .khu-vuc-nhap-data {
@@ -198,6 +214,9 @@
 </head>
 <body>
 
+    <!-- THẺ HIỂN THỊ TUẦN HỌC HIỆN TẠI -->
+    <div class="hien-thi-tuan-hien-tai" id="txtTuanHienTai">Đang tính tuần học...</div>
+
     <h2>TẠO THỜI KHÓA BIỂU</h2>
 
     <div class="khu-vuc-nhap-data">
@@ -242,6 +261,7 @@
     <script src="data.js"></script>
     <script src="magv.js"></script>
     <script src="giangvien.js"></script>
+    <script src="lichtuan.js"></script>
 
 <script>
 var gioHoc = {
@@ -426,7 +446,46 @@ function xuLyParseVaVeTKB() {
     }
 }
 
+// TÍNH TOÁN VÀ CẬP NHẬT TUẦN HỌC HIỆN TẠI TỰ ĐỘNG
+function layTuanHocHienTai() {
+    if (typeof lichTuan === 'undefined') return;
+
+    var now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" }));
+    now.setHours(0, 0, 0, 0);
+
+    var ketQua = "KHÔNG XÁC ĐỊNH";
+
+    for (var namHoc in lichTuan) {
+        var danhSachTuan = lichTuan[namHoc];
+        
+        for (var i = 0; i < danhSachTuan.length; i++) {
+            var item = danhSachTuan[i];
+            var parts = item.ngayBatDau.split('-');
+            var ngayBD = new Date(parts[2], parts[1] - 1, parts[0]);
+            ngayBD.setHours(0, 0, 0, 0);
+
+            var ngayKT = new Date(ngayBD);
+            ngayKT.setDate(ngayBD.getDate() + 6);
+            ngayKT.setHours(23, 59, 59, 999);
+
+            if (now >= ngayBD && now <= ngayKT) {
+                ketQua = "TUẦN " + item.tuan + " | NĂM HỌC " + namHoc;
+                break;
+            }
+        }
+        if (ketQua !== "KHÔNG XÁC ĐỊNH") break;
+    }
+
+    var el = document.getElementById("txtTuanHienTai");
+    if (el) {
+        el.innerText = ketQua;
+    }
+}
+
+// KHỞI TẠO BAN ĐẦU
 taoKhungTKB();
+layTuanHocHienTai();
+setInterval(layTuanHocHienTai, 60000); // Cập nhật lại mỗi 60 giây
 </script>
 
 </body>
