@@ -21,7 +21,6 @@
             text-transform: uppercase;
         }
 
-        /* KHU VỰC HIỂN THỊ TUẦN HỌC HIỆN TẠI TẠI GÓC TRÊN BÊN PHẢI */
         .hien-thi-tuan-hien-tai {
             position: absolute;
             top: 5px;
@@ -170,7 +169,7 @@
             border-radius: 8px;
             padding: 20px;
             width: 90%;
-            max-width: 440px;
+            max-width: 400px;
             text-align: left;
             position: relative;
             box-sizing: border-box;
@@ -223,16 +222,6 @@
             color: #000000;
         }
 
-        .info-box-xuat {
-            background: #f5f5f5;
-            border: 1px solid #ddd;
-            padding: 10px;
-            border-radius: 4px;
-            margin-bottom: 15px;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
         .cum-nut-modal-xuat {
             display: flex;
             gap: 10px;
@@ -259,7 +248,6 @@
 </head>
 <body>
 
-    <!-- THẺ HIỂN THỊ TUẦN HỌC HIỆN TẠI -->
     <div class="hien-thi-tuan-hien-tai" id="txtTuanHienTai">Đang tính tuần học...</div>
 
     <h2>TẠO THỜI KHÓA BIỂU</h2>
@@ -287,14 +275,12 @@
         </table>
     </div>
 
-    <!-- CỤM NÚT GÓC PHẢI -->
     <div class="cum-nut-goc-phai">
         <button class="btn-xuat-tkb" onclick="openXuatTkbModal()">XUẤT TKB</button>
         <button class="btn-huong-dan" onclick="openHuongDanModal()">HƯỚNG DẪN SỬ DỤNG</button>
         <a href="index.html" class="btn-quay-lai">QUAY LẠI</a>
     </div>
 
-    <!-- MODAL HƯỚNG DẪN -->
     <div class="modal-huong-dan" id="huongDanModal">
         <div class="modal-content-hd">
             <span class="close-modal-hd" onclick="closeHuongDanModal()">&times;</span>
@@ -306,17 +292,10 @@
         </div>
     </div>
 
-    <!-- MODAL XUẤT TKB GIẢM THIỂU TÙY CHỌN TAY -->
     <div class="modal-xuat-tkb" id="xuatTkbModal">
         <div class="modal-content-xuat">
             <span class="close-modal-xuat" onclick="closeXuatTkbModal()">&times;</span>
-            <h3 style="margin-top:0; text-align:center;">XUẤT LỊCH HỌC SANG GOOGLE CALENDAR</h3>
-            
-            <div class="info-box-xuat">
-                <b>Năm học:</b> 2026 - 2027<br>
-                <b>Thứ 2 (Tuần 1):</b> 10/08/2026 (Tự động)<br>
-                <b>Trạng thái:</b> Đã tính toán chuỗi lặp lịch cho tất cả môn học.
-            </div>
+            <h3 style="margin-top:0; text-align:center;">XUẤT TKB</h3>
 
             <div class="cum-nut-modal-xuat">
                 <button class="btn-action-xuat" onclick="thucHienXuatCalendar('ics')">Xuất iCalendar (.ICS)</button>
@@ -597,9 +576,8 @@ function parseDanhSachTuan(chuoiTuan) {
     return result;
 }
 
-// LẤY MẶC ĐỊNH NGÀY THỨ 2 TUẦN 1 NĂM HỌC 2026-2027 (10-08-2026) TỪ LICHTUAN.JS
 function layNgayMacDinhTuan1() {
-    var defaultDate = new Date(2026, 7, 10); // 10/08/2026
+    var defaultDate = new Date(2026, 7, 10);
     if (typeof lichTuan !== 'undefined' && lichTuan["2026-2027"]) {
         var t1 = lichTuan["2026-2027"].find(function(item) { return item.tuan == 1; });
         if (t1 && t1.ngayBatDau) {
@@ -666,7 +644,7 @@ function thucHienXuatCalendar(type) {
 }
 
 function xuatFileICS(events) {
-    var icsContent = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//DUT TKB Generator//VI\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-TIMEZONE:Asia/Ho_Chi_Minh\r\n";
+    var icsContent = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//VDUT TKB Generator//VI\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-TIMEZONE:Asia/Ho_Chi_Minh\r\n";
 
     function formatICSDate(d) {
         var yyyy = d.getFullYear();
@@ -692,7 +670,8 @@ function xuatFileICS(events) {
 
     icsContent += "END:VCALENDAR";
 
-    downloadFile(icsContent, "ThoiKhoaBieu_DUT.ics", "text/calendar;charset=utf-8");
+    // ĐỔI TÊN FILE MẶC ĐỊNH
+    downloadFile(icsContent, "VDUTtkb_20262027.ics", "text/calendar;charset=utf-8");
 }
 
 function xuatFileCSV(events) {
@@ -715,7 +694,8 @@ function xuatFileCSV(events) {
         ].join(",") + "\n";
     }
 
-    downloadFile(csvContent, "ThoiKhoaBieu_DUT.csv", "text/csv;charset=utf-8");
+    // ĐỔI TÊN FILE MẶC ĐỊNH
+    downloadFile(csvContent, "VDUTtkb_20262027.csv", "text/csv;charset=utf-8");
 }
 
 function downloadFile(content, fileName, mimeType) {
