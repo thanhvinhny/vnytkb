@@ -11,13 +11,29 @@
             color: #000000;
             margin: 5px;
             font-size: 13px;
+            position: relative;
         }
 
         h2 {
             text-align: center;
             color: #000000;
-            margin: 2px 0;
+            margin: 2px 0 10px 0;
             text-transform: uppercase;
+        }
+
+        /* KHU VỰC HIỂN THỊ TUẦN HỌC HIỆN TẠI TẠI GÓC TRÊN BÊN PHẢI */
+        .hien-thi-tuan-hien-tai {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-weight: bold;
+            font-size: 12px;
+            color: #000000;
+            background-color: #f0f0f0;
+            border: 1px solid #000000;
+            padding: 4px 10px;
+            border-radius: 4px;
+            z-index: 100;
         }
 
         .khu-vuc-bo-loc {
@@ -216,6 +232,7 @@
             color: #ff0000;
         }
 
+        /* MODAL KHUNG CHUNG */
         .modal-payment, .modal-danh-sach { 
             display: none; 
             position: fixed; 
@@ -464,22 +481,28 @@
 </head>
 <body>
 
+    <!-- THẺ HIỂN THỊ TUẦN HỌC HIỆN TẠI -->
+    <div class="hien-thi-tuan-hien-tai" id="txtTuanHienTai">Đang tính tuần học...</div>
+
     <h2>VDUT - TKB</h2>
 
     <div class="khu-vuc-bo-loc">
         <button class="btn-toggle-bo-loc" id="btnToggleBoLoc" onclick="toggleKhungBoLoc()">▲ Thu gọn</button>
 
         <div id="noiDungBoLoc">
+            <!-- 1. CHỌN KHOA -->
             <div class="dong-loc">
                 <label class="tieu-de-loc">Chọn Khoa:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa"></div>
             </div>
 
+            <!-- 2. CHỌN KHÓA -->
             <div class="dong-loc" id="khu-vuc-khoa-hoc" style="display: none;">
                 <label class="tieu-de-loc">Chọn Khóa:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa-hoc"></div>
             </div>
 
+            <!-- 3. CHỌN NHÓM -->
             <div class="dong-loc" id="khu-vuc-nhom" style="display: none;">
                 <label class="tieu-de-loc">Chọn Nhóm:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-nhom"></div>
@@ -532,6 +555,7 @@
         </div>
     </div>
 
+    <!-- MODAL GIẢ VỜ TẢI DANH SÁCH SINH VIÊN -->
     <div class="modal-danh-sach" id="danhSachModal">
         <div class="modal-content-ds">
             <span class="close-modal-btn" onclick="closeDanhSachModal()">&times;</span>
@@ -561,6 +585,7 @@
         </div>
     </div>
 
+    <!-- MODAL THANH TOÁN PREMIUM -->
     <div class="modal-payment" id="paymentModal">
         <div class="modal-content">
             <span class="close-modal-btn" onclick="closePaymentModal()">&times;</span>
@@ -628,7 +653,9 @@
         </div>
     </div>
 
+    <!-- DÙNG FILE DATA.JS VÀ LICHTUAN.JS -->
     <script src="data.js"></script>
+    <script src="lichtuan.js"></script>
 
 <script>
 var gioHoc = {
@@ -823,7 +850,6 @@ function capNhatKhoaDuocChon() {
     containerKhoaHoc.innerHTML = htmlKhoaHoc;
     khuVucKhoaHoc.style.display = "flex";
     
-    // Tự động làm mới danh sách nhóm để giữ trạng thái đã chọn
     capNhatKhoaHocDuocChon();
 }
 
@@ -857,7 +883,6 @@ function capNhatKhoaHocDuocChon() {
     var htmlCheckbox = '';
     for (var n = 0; n < dsNhom.length; n++) {
         var nhomStr = dsNhom[n];
-        // GIỮ TRẠNG THÁI TÍCH CHỌN CỦA NHÓM NẾU ĐÃ CHỌN TRƯỚC ĐÓ
         var isChecked = (listNhomDuocChon.indexOf(nhomStr) !== -1) ? 'checked' : '';
         htmlCheckbox += '<label class="item-nhom-checkbox">' +
             '<input type="checkbox" value="' + nhomStr + '" ' + isChecked + ' onchange="capNhatNhomDuocChon()"> Nhóm ' + nhomStr +
@@ -867,7 +892,6 @@ function capNhatKhoaHocDuocChon() {
     containerNhom.innerHTML = htmlCheckbox;
     khuVucNhom.style.display = "flex";
     
-    // Đọc lại những nhóm thực tế đang được tích trên giao diện
     capNhatNhomDuocChon();
 }
 
@@ -1048,6 +1072,42 @@ function closeDanhSachModal() {
     if (timerLoadingDanhSach) clearTimeout(timerLoadingDanhSach);
 }
 
+// TÍNH TOÁN VÀ CẬP NHẬT TUẦN HỌC HIỆN TẠI TỰ ĐỘNG
+function layTuanHocHienTai() {
+    if (typeof lichTuan === 'undefined') return;
+
+    var now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" }));
+    now.setHours(0, 0, 0, 0);
+
+    var ketQua = "KHÔNG XÁC ĐỊNH";
+
+    for (var namHoc in lichTuan) {
+        var danhSachTuan = lichTuan[namHoc];
+        
+        for (var i = 0; i < danhSachTuan.length; i++) {
+            var item = danhSachTuan[i];
+            var parts = item.ngayBatDau.split('-');
+            var ngayBD = new Date(parts[2], parts[1] - 1, parts[0]);
+            ngayBD.setHours(0, 0, 0, 0);
+
+            var ngayKT = new Date(ngayBD);
+            ngayKT.setDate(ngayBD.getDate() + 6);
+            ngayKT.setHours(23, 59, 59, 999);
+
+            if (now >= ngayBD && now <= ngayKT) {
+                ketQua = "TUẦN " + item.tuan + " | NĂM HỌC " + namHoc;
+                break;
+            }
+        }
+        if (ketQua !== "KHÔNG XÁC ĐỊNH") break;
+    }
+
+    var el = document.getElementById("txtTuanHienTai");
+    if (el) {
+        el.innerText = ketQua;
+    }
+}
+
 var paymentInterval = null, countdownInterval = null;
 
 function openFeaturesModal() { 
@@ -1154,9 +1214,12 @@ window.onclick = function(event) {
     if (event.target == document.getElementById("danhSachModal")) closeDanhSachModal(); 
 }
 
+// KHỞI TẠO BAN ĐẦU
 khoiTaoBoLoc();
 renderDanhSachMon();
 renderTKB();
+layTuanHocHienTai();
+setInterval(layTuanHocHienTai, 60000); // Cập nhật thời gian mỗi phút
 </script>
 
 </body>
