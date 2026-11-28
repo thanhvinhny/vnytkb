@@ -490,20 +490,8 @@
         <button class="btn-toggle-bo-loc" id="btnToggleBoLoc" onclick="toggleKhungBoLoc()">▲ Thu gọn</button>
 
         <div id="noiDungBoLoc">
-            <!-- 1. CHỌN KHOA -->
-            <div class="dong-loc">
-                <label class="tieu-de-loc">Chọn Khoa:</label>
-                <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa"></div>
-            </div>
-
-            <!-- 2. CHỌN KHÓA -->
-            <div class="dong-loc" id="khu-vuc-khoa-hoc" style="display: none;">
-                <label class="tieu-de-loc">Chọn Khóa:</label>
-                <div class="danh-sach-checkbox-nhom" id="container-checkbox-khoa-hoc"></div>
-            </div>
-
-            <!-- 3. CHỌN NHÓM -->
-            <div class="dong-loc" id="khu-vuc-nhom" style="display: none;">
+            <!-- CHỌN NHÓM -->
+            <div class="dong-loc" id="khu-vuc-nhom">
                 <label class="tieu-de-loc">Chọn Nhóm:</label>
                 <div class="danh-sach-checkbox-nhom" id="container-checkbox-nhom"></div>
             </div>
@@ -606,7 +594,7 @@
 
                         <a href="https://discord.com/users/1159652891284492309" target="_blank" class="discord-link">
                             <svg class="social-icon" viewBox="0 0 24 24" fill="#5865F2">
-                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.077 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.07 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.07 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
                             </svg>
                             <span>Discord</span>
                         </a>
@@ -665,9 +653,6 @@ var gioHoc = {
 
 var danhSachMonHoc = [];
 var listIdDaChon = [];
-
-var listKhoaDuocChon = [];
-var listKhoaHocDuocChon = [];
 var listNhomDuocChon = [];
 var timerLoadingDanhSach = null;
 
@@ -752,12 +737,11 @@ function khoiTaoBoLoc() {
     if (srcData.length === 0) return;
 
     danhSachMonHoc = [];
-    var dsKhoa = [];
+    var dsNhom = [];
 
     for (var i = 0; i < srcData.length; i++) {
         var item = srcData[i];
         
-        var khoaVal = item.khoa || item.khoaHoc || "Khác";
         var maLopVal = item.maLop || item.malop || "";
         var tenVal = item.tenHP || item.ten || "";
         var tuanVal = item.tuanHoc || item.tuan || "-";
@@ -765,12 +749,10 @@ function khoiTaoBoLoc() {
         var gvVal = item.giangVien || item.gv || "";
 
         var arrP = maLopVal.split('.');
-        var khoaHocNum = "Khác";
         var nhomVal = "1";
         var nhomHienThiVal = "1";
 
         if (arrP.length >= 4) {
-            khoaHocNum = arrP[2];
             var rawNhom = arrP[3].replace(/[A-Za-z]/g, '');
             nhomVal = arrP[2] + "." + rawNhom;
             nhomHienThiVal = arrP[3];
@@ -778,8 +760,6 @@ function khoiTaoBoLoc() {
 
         danhSachMonHoc.push({
             id: i + 1,
-            khoa: khoaVal,
-            khoaHoc: khoaHocNum,
             nhom: nhomVal,
             nhomHienThi: nhomHienThiVal,
             malop: maLopVal,
@@ -791,95 +771,14 @@ function khoiTaoBoLoc() {
             tenChuan: rutGonTenMon(tenVal)
         });
 
-        if (dsKhoa.indexOf(khoaVal) === -1) {
-            dsKhoa.push(khoaVal);
-        }
-    }
-
-    dsKhoa.sort();
-
-    var containerKhoa = document.getElementById("container-checkbox-khoa");
-    var htmlKhoa = '';
-    for (var k = 0; k < dsKhoa.length; k++) {
-        htmlKhoa += '<label class="item-nhom-checkbox">' +
-            '<input type="checkbox" value="' + dsKhoa[k] + '" onchange="capNhatKhoaDuocChon()"> ' + dsKhoa[k] +
-            '</label>';
-    }
-    containerKhoa.innerHTML = htmlKhoa;
-}
-
-function capNhatKhoaDuocChon() {
-    listKhoaDuocChon = [];
-    var checkboxes = document.querySelectorAll("#container-checkbox-khoa input[type='checkbox']:checked");
-    for (var i = 0; i < checkboxes.length; i++) {
-        listKhoaDuocChon.push(checkboxes[i].value);
-    }
-
-    var khuVucKhoaHoc = document.getElementById("khu-vuc-khoa-hoc");
-    var containerKhoaHoc = document.getElementById("container-checkbox-khoa-hoc");
-    var khuVucNhom = document.getElementById("khu-vuc-nhom");
-
-    if (listKhoaDuocChon.length === 0) {
-        khuVucKhoaHoc.style.display = "none";
-        khuVucNhom.style.display = "none";
-        listKhoaHocDuocChon = [];
-        listNhomDuocChon = [];
-        renderDanhSachMon();
-        return;
-    }
-
-    var dsKhoaHoc = [];
-    for (var i = 0; i < danhSachMonHoc.length; i++) {
-        if (listKhoaDuocChon.indexOf(danhSachMonHoc[i].khoa) !== -1) {
-            if (dsKhoaHoc.indexOf(danhSachMonHoc[i].khoaHoc) === -1) {
-                dsKhoaHoc.push(danhSachMonHoc[i].khoaHoc);
-            }
-        }
-    }
-
-    dsKhoaHoc.sort(function(a, b){ return b - a; });
-
-    var htmlKhoaHoc = '';
-    for (var k = 0; k < dsKhoaHoc.length; k++) {
-        var isChecked = (listKhoaHocDuocChon.indexOf(dsKhoaHoc[k]) !== -1) ? 'checked' : '';
-        htmlKhoaHoc += '<label class="item-nhom-checkbox">' +
-            '<input type="checkbox" value="' + dsKhoaHoc[k] + '" ' + isChecked + ' onchange="capNhatKhoaHocDuocChon()"> Khóa ' + dsKhoaHoc[k] +
-            '</label>';
-    }
-
-    containerKhoaHoc.innerHTML = htmlKhoaHoc;
-    khuVucKhoaHoc.style.display = "flex";
-    
-    capNhatKhoaHocDuocChon();
-}
-
-function capNhatKhoaHocDuocChon() {
-    listKhoaHocDuocChon = [];
-    var checkboxesKH = document.querySelectorAll("#container-checkbox-khoa-hoc input[type='checkbox']:checked");
-    for (var i = 0; i < checkboxesKH.length; i++) {
-        listKhoaHocDuocChon.push(checkboxesKH[i].value);
-    }
-
-    var khuVucNhom = document.getElementById("khu-vuc-nhom");
-    var containerNhom = document.getElementById("container-checkbox-nhom");
-
-    if (listKhoaHocDuocChon.length === 0) {
-        khuVucNhom.style.display = "none";
-        renderDanhSachMon();
-        return;
-    }
-
-    var dsNhom = [];
-    for (var i = 0; i < danhSachMonHoc.length; i++) {
-        if (listKhoaDuocChon.indexOf(danhSachMonHoc[i].khoa) !== -1 && listKhoaHocDuocChon.indexOf(danhSachMonHoc[i].khoaHoc) !== -1) {
-            if (dsNhom.indexOf(danhSachMonHoc[i].nhom) === -1) {
-                dsNhom.push(danhSachMonHoc[i].nhom);
-            }
+        if (dsNhom.indexOf(nhomVal) === -1) {
+            dsNhom.push(nhomVal);
         }
     }
 
     dsNhom.sort(function(a, b){ return a.localeCompare(b); });
 
+    var containerNhom = document.getElementById("container-checkbox-nhom");
     var htmlCheckbox = '';
     for (var n = 0; n < dsNhom.length; n++) {
         var nhomStr = dsNhom[n];
@@ -890,9 +789,6 @@ function capNhatKhoaHocDuocChon() {
     }
 
     containerNhom.innerHTML = htmlCheckbox;
-    khuVucNhom.style.display = "flex";
-    
-    capNhatNhomDuocChon();
 }
 
 function capNhatNhomDuocChon() {
@@ -972,10 +868,10 @@ function renderDanhSachMon() {
     bodyDanhSach.innerHTML = '';
 
     var danhSachHienThi = [];
-    if (listKhoaDuocChon.length > 0 && listKhoaHocDuocChon.length > 0 && listNhomDuocChon.length > 0) {
+    if (listNhomDuocChon.length > 0) {
         for (var i = 0; i < danhSachMonHoc.length; i++) {
             var mon = danhSachMonHoc[i];
-            if (listKhoaDuocChon.indexOf(mon.khoa) !== -1 && listKhoaHocDuocChon.indexOf(mon.khoaHoc) !== -1 && listNhomDuocChon.indexOf(mon.nhom) !== -1) {
+            if (listNhomDuocChon.indexOf(mon.nhom) !== -1) {
                 danhSachHienThi.push(mon);
             }
         }
@@ -1059,168 +955,4 @@ function clickChonMon(idMon) {
 
 function giaVoXemDanhSach() {
     document.getElementById("danhSachModal").style.display = "flex";
-    if (timerLoadingDanhSach) clearTimeout(timerLoadingDanhSach);
-
-    timerLoadingDanhSach = setTimeout(function() {
-        closeDanhSachModal();
-        openFeaturesModal();
-    }, 1500);
-}
-
-function closeDanhSachModal() {
-    document.getElementById("danhSachModal").style.display = "none";
-    if (timerLoadingDanhSach) clearTimeout(timerLoadingDanhSach);
-}
-
-// TÍNH TOÁN VÀ CẬP NHẬT TUẦN HỌC HIỆN TẠI TỰ ĐỘNG
-function layTuanHocHienTai() {
-    if (typeof lichTuan === 'undefined') return;
-
-    var now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" }));
-    now.setHours(0, 0, 0, 0);
-
-    var ketQua = "KHÔNG XÁC ĐỊNH";
-
-    for (var namHoc in lichTuan) {
-        var danhSachTuan = lichTuan[namHoc];
-        
-        for (var i = 0; i < danhSachTuan.length; i++) {
-            var item = danhSachTuan[i];
-            var parts = item.ngayBatDau.split('-');
-            var ngayBD = new Date(parts[2], parts[1] - 1, parts[0]);
-            ngayBD.setHours(0, 0, 0, 0);
-
-            var ngayKT = new Date(ngayBD);
-            ngayKT.setDate(ngayBD.getDate() + 6);
-            ngayKT.setHours(23, 59, 59, 999);
-
-            if (now >= ngayBD && now <= ngayKT) {
-                ketQua = "TUẦN " + item.tuan + " | NĂM HỌC " + namHoc;
-                break;
-            }
-        }
-        if (ketQua !== "KHÔNG XÁC ĐỊNH") break;
-    }
-
-    var el = document.getElementById("txtTuanHienTai");
-    if (el) {
-        el.innerText = ketQua;
-    }
-}
-
-var paymentInterval = null, countdownInterval = null;
-
-function openFeaturesModal() { 
-    document.getElementById("viewFeatures").style.display = "block"; 
-    document.getElementById("viewPayment").style.display = "none"; 
-    document.getElementById("paymentModal").style.display = "flex"; 
-}
-function closePaymentModal() { document.getElementById("paymentModal").style.display = "none"; stopTimers(); }
-function backToFeatures() { document.getElementById("viewFeatures").style.display = "block"; document.getElementById("viewPayment").style.display = "none"; stopTimers(); }
-function stopTimers() { if (paymentInterval) clearInterval(paymentInterval); if (countdownInterval) clearInterval(countdownInterval); }
-
-function goToPaymentMethods() {
-    document.getElementById("viewFeatures").style.display = "none";
-    document.getElementById("viewPayment").style.display = "block";
-    var urlVietQr = "https://img.vietqr.io/image/ICB-0969435625-compact2.png?amount=100000&addInfo=" + encodeURIComponent("DANG KY VDUT PREMIUM") + "&accountName=" + encodeURIComponent("PHAN LE THANH VINH");
-    document.getElementById("imgVietQR").src = urlVietQr;
-    startCheckingPayment("100000", "DANG KY VDUT PREMIUM");
-    startCountdownTimer(600);
-}
-
-function startCountdownTimer(seconds) {
-    var timerDisplay = document.getElementById("paymentCountdown");
-    countdownInterval = setInterval(function() {
-        seconds--;
-        var mins = Math.floor(seconds / 60); var secs = seconds % 60;
-        timerDisplay.innerText = "Thời gian thanh toán còn lại: " + (mins < 10 ? "0" : "") + mins + ":" + (secs < 10 ? "0" : "") + secs;
-        if (seconds <= 0) { clearInterval(countdownInterval); closePaymentModal(); }
-    }, 1000);
-}
-
-function startCheckingPayment(amount, description) {
-    paymentInterval = setInterval(function() {
-        var xhr = new XMLHttpRequest();
-        xhr.open("GET", "https://oauth.casso.vn/v2/transactions?pageSize=5&sort=DESC", true);
-        xhr.setRequestHeader("Authorization", "Apikey KHONG_GHI_CHU_XOA_SACH_MA_API_KEY_CUA_BAN_TAI_DAY");
-        xhr.setRequestHeader("Content-Type", "application/json");
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === 4 && xhr.status === 200) {
-                var res = JSON.parse(xhr.responseText);
-                if (res && res.data && res.data.records) {
-                    for (var i = 0; i < res.data.records.length; i++) {
-                        if (res.data.records[i].amount >= parseInt(amount) && res.data.records[i].description.toUpperCase().indexOf(description.toUpperCase()) !== -1) {
-                            clearInterval(paymentInterval);
-                            alert("Kích hoạt Premium thành công!");
-                            closePaymentModal();
-                            break;
-                        }
-                    }
-                }
-            }
-        };
-        xhr.send();
-    }, 3000);
-}
-
-function handleCardNumberInput(input) {
-    var value = input.value.replace(/\s+/g, '').replace(/[^0-9]/g, '');
-    var parts = []; for (var i = 0; i < value.length; i += 4) parts.push(value.substring(i, i + 4));
-    input.value = parts.join(' ');
-    document.getElementById("logoVisa").classList.remove("active"); 
-    document.getElementById("logoMastercard").classList.remove("active");
-    if (value.indexOf('4') === 0) document.getElementById("logoVisa").classList.add("active");
-    else if (value.indexOf('5') === 0) document.getElementById("logoMastercard").classList.add("active");
-}
-
-function handleCardExpiryInput(input) {
-    var value = input.value.replace(/\s+/g, '').replace(/[^0-9]/g, '');
-    input.value = value.length >= 2 ? value.substring(0, 2) + '/' + value.substring(2, 4) : value;
-}
-
-function checkLuhn(cardNumber) {
-    var cleanNumber = cardNumber.replace(/\s+/g, ''); if (cleanNumber.length < 13) return false;
-    var sum = 0, shouldDouble = false;
-    for (var i = cleanNumber.length - 1; i >= 0; i--) {
-        var digit = parseInt(cleanNumber.charAt(i));
-        if (shouldDouble) { digit *= 2; if (digit > 9) digit -= 9; }
-        sum += digit; shouldDouble = !shouldDouble;
-    }
-    return (sum % 10 === 0);
-}
-
-function validateAndPayCard(event) { 
-    event.preventDefault(); 
-    if (!checkLuhn(document.getElementById("cardNumberInput").value)) { alert("Số thẻ không hợp lệ!"); return; } 
-    alert("Cảm ơn bạn! Hệ thống đang xử lý giao dịch thẻ."); 
-}
-
-function switchTab(tab) {
-    var keys = ['qr', 'card'];
-    var ids = { qr: { btn: 'btnTabQr', content: 'contentQr' }, card: { btn: 'btnTabCard', content: 'contentCard' } };
-    for (var i = 0; i < keys.length; i++) {
-        if (keys[i] === tab) { 
-            document.getElementById(ids[keys[i]].btn).classList.add("active"); 
-            document.getElementById(ids[keys[i]].content).classList.add("active"); 
-        } else { 
-            document.getElementById(ids[keys[i]].btn).classList.remove("active"); 
-            document.getElementById(ids[keys[i]].content).classList.remove("active"); 
-        }
-    }
-}
-
-window.onclick = function(event) { 
-    if (event.target == document.getElementById("paymentModal")) closePaymentModal(); 
-    if (event.target == document.getElementById("danhSachModal")) closeDanhSachModal(); 
-}
-
-// KHỞI TẠO BAN ĐẦU
-khoiTaoBoLoc();
-renderDanhSachMon();
-renderTKB();
-layTuanHocHienTai();
-setInterval(layTuanHocHienTai, 60000); // Cập nhật thời gian mỗi phút
-</script>
-
-</body>
-</html>
+    if (timerLoadingDanhSach) clearTimeout(timerLoading
