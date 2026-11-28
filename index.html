@@ -21,7 +21,6 @@
             text-transform: uppercase;
         }
 
-        /* KHU VỰC HIỂN THỊ TUẦN HỌC HIỆN TẠI TẠI GÓC TRÊN BÊN PHẢI */
         .hien-thi-tuan-hien-tai {
             position: absolute;
             top: 5px;
@@ -36,11 +35,6 @@
             z-index: 100;
         }
 
-        /* ẨN KHU VỰC BỘ LỌC */
-        .khu-vuc-bo-loc {
-            display: none !important;
-        }
-
         .cot-trai {
             width: 49%;
             float: left;
@@ -53,6 +47,10 @@
             float: right;
             padding: 3px;
             box-sizing: border-box;
+        }
+
+        .xoa-float {
+            clear: both;
         }
 
         tr.header-nhom {
@@ -71,9 +69,11 @@
             background-color: #f5f5f5 !important;
             color: #999999 !important;
         }
+
         tr.mon-bi-khoa font {
             color: #999999 !important;
         }
+
         tr.mon-bi-khoa input {
             display: none;
         }
@@ -107,97 +107,11 @@
             font-weight: bold;
             color: #000000;
         }
-
-        .xoa-float {
-            clear: both;
-        }
-
-        .btn-xem-ds {
-            color: #0000ff;
-            cursor: pointer;
-            text-decoration: underline;
-            font-weight: bold;
-        }
-        .btn-xem-ds:hover {
-            color: #ff0000;
-        }
-
-        /* MODAL DANH SÁCH SINH VIÊN */
-        .modal-danh-sach {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content-ds {
-            background-color: #ffffff;
-            border: 2px solid #000000;
-            border-radius: 6px;
-            padding: 20px;
-            width: 95%;
-            max-width: 550px;
-            text-align: center;
-            position: relative;
-            box-sizing: border-box;
-        }
-
-        .modal-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-top: 0;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .spinner-lg {
-            border: 2px solid #ccc;
-            border-top: 2px solid #000;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            width: 24px;
-            height: 24px;
-            margin: 0 auto 8px auto;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .close-modal-btn {
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .loading-container {
-            padding: 30px 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .loading-text {
-            font-weight: bold;
-            font-size: 13px;
-            color: #333333;
-        }
     </style>
 </head>
 <body>
 
-    <!-- THẺ HIỂN THỊ TUẦN HỌC HIỆN TẠI -->
-    <div class="hien-thi-tuan-hien-tai" id="txtTuanHienTai">Tuần học: --</div>
+    <div class="hien-thi-tuan-hien-tai" id="txtTuanHienTai">Đang tính tuần học...</div>
 
     <h2>VDUT - TKB</h2>
 
@@ -205,14 +119,13 @@
         <table border="1" cellpadding="3" cellspacing="0" width="100%" bgcolor="#FFFFFF" bordercolor="#000000">
             <thead>
                 <tr bgcolor="#E0E0E0">
-                    <th width="4%">Chọn</th>
-                    <th width="22%">Tên Môn Học</th>
+                    <th width="5%">Chọn</th>
+                    <th width="25%">Tên Môn Học</th>
                     <th width="18%">Mã Lớp HP</th>
-                    <th width="5%">Nhóm</th>
+                    <th width="7%">Nhóm</th>
                     <th width="16%">Giảng Viên</th>
-                    <th width="17%">TKB</th>
-                    <th width="10%">Tuần Học</th>
-                    <th width="8%">DS</th>
+                    <th width="19%">TKB</th>
+                    <th width="10%">Tuần</th>
                 </tr>
             </thead>
             <tbody id="body-danh-sach"></tbody>
@@ -238,37 +151,6 @@
 
     <div class="xoa-float"></div>
 
-    <!-- MODAL DANH SÁCH SINH VIÊN -->
-    <div class="modal-danh-sach" id="danhSachModal">
-        <div class="modal-content-ds">
-            <span class="close-modal-btn" onclick="closeDanhSachModal()">&times;</span>
-            <div class="modal-title" style="margin-bottom: 12px;">DANH SÁCH SINH VIÊN LỚP HỌC PHẦN</div>
-
-            <table border="1" cellpadding="5" cellspacing="0" width="100%" bgcolor="#FFFFFF" bordercolor="#000000">
-                <thead>
-                    <tr bgcolor="#E0E0E0">
-                        <th width="10%">STT</th>
-                        <th width="22%">MSSV</th>
-                        <th width="30%">Họ và Tên</th>
-                        <th width="18%">Lớp</th>
-                        <th width="20%">SĐT</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td colspan="5">
-                            <div class="loading-container">
-                                <div class="spinner-lg"></div>
-                                <div class="loading-text">Đang tải...</div>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- DÙNG FILE DATA.JS VÀ LICHTUAN.JS -->
     <script src="data.js"></script>
     <script src="lichtuan.js"></script>
 
@@ -278,27 +160,39 @@ var gioHoc = {
     6: "12h30 - 13h20", 7: "13h30 - 14h20", 8: "14h30 - 15h20", 9: "15h30 - 16h20", 10: "16h30 - 17h20"
 };
 
-var danhSachMonHoc = [];
-var listIdDaChon = [];
-var timerLoadingDanhSach = null;
-
 var mauBangPastel = ['#f0fdf4', '#f0f9ff', '#fff7ed', '#fdf4ff', '#fef2f2', '#fefce8', '#f5f3ff'];
 var mauTkbPastel = ['#bbf7d0', '#bae6fd', '#fed7aa', '#f5d0fe', '#fecaca', '#fef08a', '#ddd6fe'];
 
+var danhSachMonHoc = [];
+var listIdDaChon = [];
+
 function getMauNhomBang(nhomNum) {
-    var num = parseInt(nhomNum) || 0;
-    var index = Math.abs(num) % mauBangPastel.length;
+    var index = Math.abs(parseInt(nhomNum) || 0) % mauBangPastel.length;
     return mauBangPastel[index];
 }
 
 function getMauNhomTkb(nhomNum) {
-    var num = parseInt(nhomNum) || 0;
-    var index = Math.abs(num) % mauTkbPastel.length;
+    var index = Math.abs(parseInt(nhomNum) || 0) % mauTkbPastel.length;
     return mauTkbPastel[index];
 }
 
-function layTenNhomCon(mon) {
-    return 'NHÓM ' + mon.nhomHienThi;
+function rutGonTenMon(tenMon) {
+    return (tenMon || "").replace("(Blended learning)", "").trim();
+}
+
+function tachNhomTuMaLop(maLop) {
+    var str = String(maLop || "").trim();
+    var m = str.match(/(\d{2})([A-Za-z0-9]*)$/);
+    if (m) {
+        return {
+            nhomKey: m[1],
+            nhomHienThi: m[1] + m[2]
+        };
+    }
+    return {
+        nhomKey: "00",
+        nhomHienThi: str.slice(-2) || "1"
+    };
 }
 
 function docChuoiTKB(chuoiTkb) {
@@ -309,79 +203,57 @@ function docChuoiTKB(chuoiTkb) {
         "Thứ 2": 0, "Thứ 3": 1, "Thứ 4": 2, "Thứ 5": 3, "Thứ 6": 4, "Thứ 7": 5
     };
 
-    var cacThu = chuoiTkb.split(';');
-
+    var cacThu = String(chuoiTkb).split(';');
     for (var i = 0; i < cacThu.length; i++) {
-        var noidung = cacThu[i].trim();
-        if (noidung) {
-            var cat = noidung.split(':');
-            if (cat.length >= 2) {
-                var thuStr = cat[0].trim();
-                var conLai = cat[1].trim().split(',');
-                var tietStr = conLai[0].trim();
-                var phong = conLai[1] ? conLai[1].trim() : "";
+        var part = cacThu[i].trim();
+        if (!part) continue;
 
-                if (tietStr) {
-                    var gio = tietStr.split('-');
-                    var thuIdx = tenThuMap[thuStr] !== undefined ? tenThuMap[thuStr] : 0;
+        var cat = part.split(':');
+        if (cat.length < 2) continue;
 
-                    danhSachTkb.push({
-                        thuIndex: thuIdx,
-                        thuText: thuStr,
-                        tietBD: parseInt(gio[0]),
-                        tietKT: parseInt(gio[1]),
-                        phongHoc: phong,
-                        textHienThi: thuStr + " (" + gio[0] + "-" + gio[1] + ") " + phong
-                    });
-                }
-            }
+        var thuStr = cat[0].trim();
+        var thuIdx = tenThuMap[thuStr];
+        if (thuIdx === undefined) continue;
+
+        var conLai = cat[1].trim().split(',');
+        var tietStr = (conLai[0] || "").trim();
+        var phong = (conLai[1] || "").trim();
+        var gio = tietStr.split('-');
+        var tietBD = parseInt(gio[0], 10);
+        var tietKT = parseInt(gio[1], 10);
+
+        if (!isNaN(tietBD) && !isNaN(tietKT)) {
+            danhSachTkb.push({
+                thuIndex: thuIdx,
+                tietBD: tietBD,
+                tietKT: tietKT,
+                phongHoc: phong,
+                textHienThi: thuStr + " (" + tietBD + "-" + tietKT + ")" + (phong ? " " + phong : "")
+            });
         }
     }
     return danhSachTkb;
 }
 
-function rutGonTenMon(tenMon) {
-    if (!tenMon) return "";
-    return tenMon.replace("(Blended learning)", "").trim();
-}
-
-function napDuLieuLopHocPhan() {
-    var srcData = (typeof danhSachLop !== 'undefined' && Array.isArray(danhSachLop))
-        ? danhSachLop
-        : ((typeof dataGoc !== 'undefined' && Array.isArray(dataGoc)) ? dataGoc : []);
-
+function napDuLieu() {
+    var src = (typeof danhSachLop !== "undefined" && Array.isArray(danhSachLop)) ? danhSachLop : [];
     danhSachMonHoc = [];
 
-    for (var i = 0; i < srcData.length; i++) {
-        var item = srcData[i] || {};
-
-        var maLopVal = item.maLop || item.malop || "";
-        var tenVal = item.tenHP || item.ten || "";
-        var tuanVal = item.tuanHoc || item.tuan || "-";
-        var tkbVal = item.lichHoc || item.tkb || "";
-        var gvVal = item.giangVien || item.gv || "";
-
-        var arrP = maLopVal.split('.');
-        var nhomVal = "1";
-        var nhomHienThiVal = "1";
-
-        if (arrP.length >= 4) {
-            var rawNhom = arrP[3].replace(/[A-Za-z]/g, '');
-            nhomVal = arrP[2] + "." + rawNhom;
-            nhomHienThiVal = arrP[3];
-        }
+    for (var i = 0; i < src.length; i++) {
+        var item = src[i] || {};
+        var maLop = item.maLop || "";
+        var infoNhom = tachNhomTuMaLop(maLop);
 
         danhSachMonHoc.push({
             id: i + 1,
-            nhom: nhomVal,
-            nhomHienThi: nhomHienThiVal,
-            malop: maLopVal,
-            ten: tenVal,
-            gv: gvVal,
-            tkbGoc: tkbVal,
-            tuan: tuanVal,
-            chiTietTkb: docChuoiTKB(tkbVal),
-            tenChuan: rutGonTenMon(tenVal)
+            nhomKey: infoNhom.nhomKey,
+            nhomHienThi: infoNhom.nhomHienThi,
+            malop: maLop,
+            ten: item.tenHP || "",
+            tenChuan: rutGonTenMon(item.tenHP || ""),
+            gv: item.giangVien || "",
+            tuan: item.tuanHoc || "-",
+            chiTietTkb: docChuoiTKB(item.lichHoc || "")
         });
     }
 }
@@ -389,12 +261,12 @@ function napDuLieuLopHocPhan() {
 function kiemTraTrungLich(mon1, mon2) {
     for (var a = 0; a < mon1.chiTietTkb.length; a++) {
         for (var b = 0; b < mon2.chiTietTkb.length; b++) {
-            var slot1 = mon1.chiTietTkb[a];
-            var slot2 = mon2.chiTietTkb[b];
-            if (slot1.thuIndex === slot2.thuIndex) {
-                var maxStart = Math.max(slot1.tietBD, slot2.tietBD);
-                var minEnd = Math.min(slot1.tietKT, slot2.tietKT);
-                if (maxStart <= minEnd) return true;
+            var s1 = mon1.chiTietTkb[a];
+            var s2 = mon2.chiTietTkb[b];
+            if (s1.thuIndex === s2.thuIndex) {
+                if (Math.max(s1.tietBD, s2.tietBD) <= Math.min(s1.tietKT, s2.tietKT)) {
+                    return true;
+                }
             }
         }
     }
@@ -402,194 +274,163 @@ function kiemTraTrungLich(mon1, mon2) {
 }
 
 function taoKhungTKB() {
-    var bodyTkb = document.getElementById('body-tkb');
-    bodyTkb.innerHTML = '';
+    var bodyTkb = document.getElementById("body-tkb");
+    bodyTkb.innerHTML = "";
     for (var tiet = 1; tiet <= 10; tiet++) {
-        var tr = document.createElement('tr');
-        var htmlDong = '<td align="center" bgcolor="#E0E0E0"><font color="#000000"><b>Tiết ' + tiet + '</b><br><font size="1">' + gioHoc[tiet] + '</font></font></td>';
+        var tr = document.createElement("tr");
+        var html = '<td align="center" bgcolor="#E0E0E0"><font color="#000000"><b>Tiết ' + tiet + '</b><br><font size="1">' + gioHoc[tiet] + '</font></font></td>';
         for (var thu = 0; thu < 6; thu++) {
-            htmlDong += '<td id="o-' + thu + '-' + tiet + '" align="center"></td>';
+            html += '<td id="o-' + thu + '-' + tiet + '" align="center"></td>';
         }
-        tr.innerHTML = htmlDong;
+        tr.innerHTML = html;
         bodyTkb.appendChild(tr);
     }
 }
 
 function renderTKB() {
     taoKhungTKB();
-    var listMonDaChon = [];
-    for (var i = 0; i < danhSachMonHoc.length; i++) {
-        if (listIdDaChon.indexOf(danhSachMonHoc[i].id) !== -1) {
-            listMonDaChon.push(danhSachMonHoc[i]);
-        }
-    }
 
-    for (var i = 0; i < listMonDaChon.length; i++) {
-        var mon = listMonDaChon[i];
+    var monDaChon = danhSachMonHoc.filter(function(m) {
+        return listIdDaChon.indexOf(m.id) !== -1;
+    });
+
+    for (var i = 0; i < monDaChon.length; i++) {
+        var mon = monDaChon[i];
         for (var j = 0; j < mon.chiTietTkb.length; j++) {
             var slot = mon.chiTietTkb[j];
-            var oBatDau = document.getElementById('o-' + slot.thuIndex + '-' + slot.tietBD);
-            if (oBatDau) {
-                var soTietHop = slot.tietKT - slot.tietBD + 1;
-                for (var t = slot.tietBD + 1; t <= slot.tietKT; t++) {
-                    var oCuaXoa = document.getElementById('o-' + slot.thuIndex + '-' + t);
-                    if (oCuaXoa) oCuaXoa.parentNode.removeChild(oCuaXoa);
-                }
-                oBatDau.rowSpan = soTietHop;
+            var oBatDau = document.getElementById("o-" + slot.thuIndex + "-" + slot.tietBD);
+            if (!oBatDau) continue;
 
-                var mauNhom = getMauNhomTkb(mon.nhom);
-                oBatDau.innerHTML = '<div class="the-mon-hoc" style="background-color: ' + mauNhom + ';">' +
-                    '<b>' + mon.ten + '</b><br>' +
-                    '<span>' + layTenNhomCon(mon) + '</span><br>' +
-                    '<span>GV: ' + mon.gv + '</span><br>' +
-                    '<span>' + (slot.phongHoc || 'N/A') + '</span>' +
-                    '</div>';
+            var soTietHop = slot.tietKT - slot.tietBD + 1;
+            for (var t = slot.tietBD + 1; t <= slot.tietKT; t++) {
+                var oXoa = document.getElementById("o-" + slot.thuIndex + "-" + t);
+                if (oXoa && oXoa.parentNode) oXoa.parentNode.removeChild(oXoa);
             }
+
+            oBatDau.rowSpan = soTietHop;
+            var mau = getMauNhomTkb(mon.nhomKey);
+            oBatDau.innerHTML =
+                '<div class="the-mon-hoc" style="background-color: ' + mau + ';">' +
+                    '<b>' + mon.ten + '</b><br>' +
+                    '<span>NHÓM ' + mon.nhomHienThi + '</span><br>' +
+                    '<span>GV: ' + mon.gv + '</span><br>' +
+                    '<span>' + (slot.phongHoc || "N/A") + '</span>' +
+                '</div>';
         }
     }
 }
 
 function renderDanhSachMon() {
-    var bodyDanhSach = document.getElementById('body-danh-sach');
-    bodyDanhSach.innerHTML = '';
+    var bodyDS = document.getElementById("body-danh-sach");
+    bodyDS.innerHTML = "";
 
-    // Luôn lấy tất cả lớp học phần
-    var danhSachHienThi = danhSachMonHoc.slice();
-
-    danhSachHienThi.sort(function(a, b) {
-        if (a.nhom !== b.nhom) {
-            return a.nhom.localeCompare(b.nhom);
-        }
-        return a.ten.localeCompare(b.ten);
+    var listHienThi = danhSachMonHoc.slice().sort(function(a, b) {
+        if (a.nhomKey !== b.nhomKey) return a.nhomKey.localeCompare(b.nhomKey);
+        return a.nhomHienThi.localeCompare(b.nhomHienThi);
     });
 
-    if (danhSachHienThi.length === 0) {
-        bodyDanhSach.innerHTML = '<tr><td colspan="8" align="center">Không có dữ liệu lớp học phần (kiểm tra file data.js)</td></tr>';
+    if (listHienThi.length === 0) {
+        bodyDS.innerHTML = '<tr><td colspan="7" align="center">Không có dữ liệu lớp học phần.</td></tr>';
         return;
     }
 
-    var listMonSelectedObj = [];
-    for (var i = 0; i < danhSachMonHoc.length; i++) {
-        if (listIdDaChon.indexOf(danhSachMonHoc[i].id) !== -1) {
-            listMonSelectedObj.push(danhSachMonHoc[i]);
-        }
-    }
+    var monDaChon = danhSachMonHoc.filter(function(m) {
+        return listIdDaChon.indexOf(m.id) !== -1;
+    });
 
     var currentNhom = null;
+    for (var i = 0; i < listHienThi.length; i++) {
+        var mon = listHienThi[i];
 
-    for (var i = 0; i < danhSachHienThi.length; i++) {
-        var mon = danhSachHienThi[i];
-
-        if (mon.nhom !== currentNhom) {
-            currentNhom = mon.nhom;
-            var trNhom = document.createElement('tr');
-            trNhom.className = 'header-nhom';
-            trNhom.innerHTML = '<td colspan="8" align="center">NHÓM ' + currentNhom + '</td>';
-            bodyDanhSach.appendChild(trNhom);
+        if (mon.nhomKey !== currentNhom) {
+            currentNhom = mon.nhomKey;
+            var trHeader = document.createElement("tr");
+            trHeader.className = "header-nhom";
+            trHeader.innerHTML = '<td colspan="7" align="center">NHÓM ' + currentNhom + '</td>';
+            bodyDS.appendChild(trHeader);
         }
 
-        var tr = document.createElement('tr');
         var isDaChon = listIdDaChon.indexOf(mon.id) !== -1;
-        var isTrungTen = false;
-        var isTrungGio = false;
+        var biKhoa = false;
 
-        for (var k = 0; k < listMonSelectedObj.length; k++) {
-            var monSelected = listMonSelectedObj[k];
-            if (monSelected.id !== mon.id) {
-                if (monSelected.tenChuan === mon.tenChuan) isTrungTen = true;
-                if (kiemTraTrungLich(monSelected, mon)) isTrungGio = true;
+        for (var k = 0; k < monDaChon.length; k++) {
+            var sel = monDaChon[k];
+            if (sel.id !== mon.id && (sel.tenChuan === mon.tenChuan || kiemTraTrungLich(sel, mon))) {
+                biKhoa = true;
+                break;
             }
         }
 
+        var tr = document.createElement("tr");
         if (isDaChon) {
-            tr.className = 'mon-da-chon';
-        } else if (isTrungTen || isTrungGio) {
-            tr.className = 'mon-bi-khoa';
+            tr.className = "mon-da-chon";
+        } else if (biKhoa) {
+            tr.className = "mon-bi-khoa";
         } else {
-            tr.style.backgroundColor = getMauNhomBang(mon.nhom);
+            tr.style.backgroundColor = getMauNhomBang(mon.nhomKey);
         }
 
-        var textTkb = '';
-        for (var m = 0; m < mon.chiTietTkb.length; m++) {
-            textTkb += mon.chiTietTkb[m].textHienThi + '<br>';
-        }
+        var textTkb = mon.chiTietTkb.map(function(s) { return s.textHienThi; }).join("<br>") || "-";
+        var checkedAttr = isDaChon ? "checked" : "";
 
-        var isChecked = isDaChon ? 'checked' : '';
-        tr.innerHTML = '<td align="center"><input type="checkbox" ' + isChecked + ' onchange="clickChonMon(' + mon.id + ')"></td>' +
+        tr.innerHTML =
+            '<td align="center"><input type="checkbox" ' + checkedAttr + ' onchange="clickChonMon(' + mon.id + ')"></td>' +
             '<td><font color="#000000">' + mon.ten + '</font></td>' +
-            '<td><font color="#000000">' + mon.malop + '</font></td>' +
+            '<td><font size="2" color="#000000">' + mon.malop + '</font></td>' +
             '<td align="center"><font color="#000000"><b>' + mon.nhomHienThi + '</b></font></td>' +
             '<td><font color="#000000">' + mon.gv + '</font></td>' +
-            '<td><font color="#000000">' + (textTkb || '-') + '</font></td>' +
-            '<td align="center"><font color="#000000">' + mon.tuan + '</font></td>' +
-            '<td align="center"><span class="btn-xem-ds" onclick="giaVoXemDanhSach()">xem</span></td>';
+            '<td><font size="1" color="#000000">' + textTkb + '</font></td>' +
+            '<td align="center"><font color="#000000">' + mon.tuan + '</font></td>';
 
-        bodyDanhSach.appendChild(tr);
+        bodyDS.appendChild(tr);
     }
 }
 
 function clickChonMon(idMon) {
-    var index = listIdDaChon.indexOf(idMon);
-    if (index !== -1) listIdDaChon.splice(index, 1);
+    var idx = listIdDaChon.indexOf(idMon);
+    if (idx !== -1) listIdDaChon.splice(idx, 1);
     else listIdDaChon.push(idMon);
 
     renderDanhSachMon();
     renderTKB();
 }
 
-function giaVoXemDanhSach() {
-    document.getElementById("danhSachModal").style.display = "flex";
-    if (timerLoadingDanhSach) clearTimeout(timerLoadingDanhSach);
-}
-
-function closeDanhSachModal() {
-    document.getElementById("danhSachModal").style.display = "none";
-}
-
-// Tính và cập nhật tuần học an toàn, tránh bị kẹt ở "Đang tính tuần học..."
-function capNhatTuanHocAnToan() {
+function layTuanHocHienTai() {
     var el = document.getElementById("txtTuanHienTai");
-    if (!el) return;
+    if (!el || typeof lichTuan === "undefined") return;
 
-    try {
-        // Nếu lichtuan.js có hàm tính tuần riêng thì ưu tiên gọi
-        if (typeof window.tinhTuanHienTai === "function") {
-            var kq = window.tinhTuanHienTai();
-            if (kq) {
-                el.textContent = String(kq).indexOf("Tuần") === 0 ? kq : ("Tuần học: " + kq);
-                return;
+    var now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" }));
+    now.setHours(0, 0, 0, 0);
+
+    var ketQua = "KHÔNG XÁC ĐỊNH";
+    for (var namHoc in lichTuan) {
+        var dsTuan = lichTuan[namHoc];
+        for (var i = 0; i < dsTuan.length; i++) {
+            var parts = dsTuan[i].ngayBatDau.split("-");
+            var ngayBD = new Date(parts[2], parts[1] - 1, parts[0]);
+            ngayBD.setHours(0, 0, 0, 0);
+
+            var ngayKT = new Date(ngayBD);
+            ngayKT.setDate(ngayBD.getDate() + 6);
+            ngayKT.setHours(23, 59, 59, 999);
+
+            if (now >= ngayBD && now <= ngayKT) {
+                ketQua = "TUẦN " + dsTuan[i].tuan + " | NĂM HỌC " + namHoc;
+                break;
             }
         }
-
-        // Nếu lichtuan.js đã tự điền nội dung hợp lệ (không còn "Đang tính tuần học...") thì giữ nguyên
-        if (el.textContent && el.textContent.indexOf("Đang tính") === -1 && el.textContent !== "Tuần học: --") {
-            return;
-        }
-
-        // Tính tuần theo ISO week nếu không có mốc ngày học kỳ cụ thể
-        var now = new Date();
-        var utcDate = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
-        var dayNum = utcDate.getUTCDay() || 7;
-        utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNum);
-        var yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
-        var weekNo = Math.ceil((((utcDate - yearStart) / 86400000) + 1) / 7);
-
-        el.textContent = "Tuần " + weekNo + " (" + now.toLocaleDateString("vi-VN") + ")";
-    } catch (e) {
-        el.textContent = "Tuần học: Không xác định";
+        if (ketQua !== "KHÔNG XÁC ĐỊNH") break;
     }
+
+    el.innerText = ketQua;
 }
 
-window.addEventListener("DOMContentLoaded", function() {
-    try {
-        napDuLieuLopHocPhan();
-        renderDanhSachMon();
-        renderTKB();
-    } catch (err) {
-        console.error("Lỗi khi khởi tạo bảng lớp học phần:", err);
-    }
-    capNhatTuanHocAnToan();
-});
+napDuLieu();
+renderDanhSachMon();
+renderTKB();
+layTuanHocHienTai();
+setInterval(layTuanHocHienTai, 60000);
 </script>
+
 </body>
 </html>
