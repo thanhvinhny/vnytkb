@@ -329,4 +329,98 @@ const danhSachLop = [
     },
     {
         "khoa": "",
-        "maLop": "1063000
+        "maLop": "106300026202441B",
+        "tenHP": "TH Kỹ thuật vi xử lý (1TC)",
+        "tuanHoc": "34-38",
+        "lichHoc": "Thứ 2: 7-10,C2.209",
+        "giangVien": "Trần Văn Líc"
+    },
+    {
+        "khoa": "",
+        "maLop": "106314026202441",
+        "tenHP": "Kỹ thuật điều khiển tự động",
+        "tuanHoc": "22-25;29-40",
+        "lichHoc": "Thứ 4: 1-2,B207",
+        "giangVien": "Nguyễn Duy Nhật Viễn"
+    },
+    {
+        "khoa": "",
+        "maLop": "106362026202441",
+        "tenHP": "Kỹ thuật truyền dữ liệu",
+        "tuanHoc": "22-25;29-40",
+        "lichHoc": "Thứ 6: 1-3,C3.303",
+        "giangVien": "Nguyễn Văn Hiếu"
+    },
+    {
+        "khoa": "",
+        "maLop": "106363026202441",
+        "tenHP": "Thông tin số",
+        "tuanHoc": "22-25;29-40",
+        "lichHoc": "Thứ 2: 1-3,E2.202",
+        "giangVien": "Hoàng Lê Uyên Thục"
+    },
+    {
+        "khoa": "",
+        "maLop": "106366026202441",
+        "tenHP": "Kỹ năng nghiên cứu khoa học",
+        "tuanHoc": "22-25;29-40",
+        "lichHoc": "Thứ 2: 4-5,E2.202",
+        "giangVien": "Võ Duy Phúc"
+    },
+    {
+        "khoa": "",
+        "maLop": "106450026202442",
+        "tenHP": "Thực tập công nhân",
+        "tuanHoc": "33-37",
+        "lichHoc": "Thứ 2: 1-5,XP; Thứ 3: 1-5,XP; Thứ 4: 1-5,XP; Thứ 5: 1-5,XP; Thứ 6: 1-5,XP",
+        "giangVien": "Lê Hồng Nam"
+    },
+    {
+        "khoa": "",
+        "maLop": "106347026202443",
+        "tenHP": "Thực tập công nhân (KTMT)",
+        "tuanHoc": "22-24;29-30",
+        "lichHoc": "Thứ 2: 7-10,XP; Thứ 3: 7-10,XP; Thứ 4: 7-10,XP; Thứ 5: 7-10,XP; Thứ 6: 7-10,XP",
+        "giangVien": "Lê Hồng Nam"
+    },
+    {
+        "khoa": "",
+        "maLop": "106023326202443",
+        "tenHP": "Thông tin số",
+        "tuanHoc": "22-25;29-40",
+        "lichHoc": "Thứ 3: 1-3,E2.201",
+        "giangVien": "Hoàng Lê Uyên Thục"
+    },
+    {
+        "khoa": "",
+        "maLop": "106366026202443",
+        "tenHP": "Kỹ năng nghiên cứu khoa học",
+        "tuanHoc": "22-25;29-40",
+        "lichHoc": "Thứ 4: 4-5,B303",
+        "giangVien": "Võ Duy Phúc"
+    },
+    {
+        "khoa": "",
+        "maLop": "106347026202444",
+        "tenHP": "Thực tập công nhân (KTMT)",
+        "tuanHoc": "22-24;29-30",
+        "lichHoc": "Thứ 2: 7-10,XP; Thứ 3: 7-10,XP; Thứ 4: 7-10,XP; Thứ 5: 7-10,XP; Thứ 6: 7-10,XP",
+        "giangVien": "Lê Hồng Nam"
+    },
+    {
+        "khoa": "",
+        "maLop": "106023326202444",
+        "tenHP": "Thông tin số",
+        "tuanHoc": "22-25;29-40",
+        "lichHoc": "Thứ 4: 1-3,E2.201",
+        "giangVien": "Hoàng Lê Uyên Thục"
+    },
+    {
+        "khoa": "",
+        "maLop": "106366026202444",
+        "tenHP": "Kỹ năng nghiên cứu khoa học",
+        "tuanHoc": "22-25;29-40",
+        "lichHoc": "Thứ 7: 4-5,B106",
+        "giangVien": "Võ Duy Phúc"
+    }
+];
