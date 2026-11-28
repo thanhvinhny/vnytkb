@@ -36,63 +36,9 @@
             z-index: 100;
         }
 
+        /* ẨN KHU VỰC BỘ LỌC */
         .khu-vuc-bo-loc {
-            border: 1px solid #000000;
-            background-color: #f9f9f9;
-            padding: 8px 12px;
-            margin-bottom: 8px;
-            position: relative;
-        }
-
-        .btn-toggle-bo-loc {
-            position: absolute;
-            top: 6px;
-            right: 10px;
-            padding: 3px 8px;
-            font-size: 11px;
-            font-weight: bold;
-            font-family: inherit;
-            cursor: pointer;
-            background-color: #ffffff;
-            border: 1px solid #000000;
-            border-radius: 3px;
-        }
-        .btn-toggle-bo-loc:hover {
-            background-color: #e0e0e0;
-        }
-
-        .dong-loc {
-            margin-bottom: 6px;
-            display: flex;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .dong-loc label.tieu-de-loc {
-            font-weight: bold;
-            min-width: 100px;
-            margin-top: 5px;
-        }
-
-        .danh-sach-checkbox-nhom {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 15px;
-            max-height: 100px;
-            overflow-y: auto;
-            border: 1px solid #ccc;
-            padding: 5px 8px;
-            background: #fff;
-            flex: 1;
-        }
-
-        .item-nhom-checkbox {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            cursor: pointer;
-            user-select: none;
+            display: none !important;
         }
 
         .cot-trai {
@@ -109,14 +55,14 @@
             box-sizing: border-box;
         }
 
-        tr.header-nhom { 
-            background-color: #e0e0e0 !important; 
-            color: #000000; 
-            font-weight: bold; 
+        tr.header-nhom {
+            background-color: #e0e0e0 !important;
+            color: #000000;
+            font-weight: bold;
         }
 
         tr.mon-da-chon {
-            background-color: #b0b0b0 !important; 
+            background-color: #b0b0b0 !important;
             color: #000000 !important;
             font-weight: bold;
         }
@@ -166,62 +112,6 @@
             clear: both;
         }
 
-        .cum-nut-goc-phai {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            display: flex;
-            gap: 10px;
-            z-index: 999;
-        }
-
-        .btn-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-
-        .badge-premium {
-            position: absolute;
-            top: -7px;
-            right: -5px;
-            background-color: #d9534f;
-            color: #ffffff;
-            font-size: 8px;
-            font-weight: bold;
-            padding: 1px 4px;
-            border-radius: 3px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border: 1px solid #000000;
-            z-index: 10;
-            line-height: 1;
-            pointer-events: none;
-        }
-
-        .btn-bottom {
-            background-color: #000000;
-            color: #ffffff;
-            border: 2px solid #000000;
-            padding: 10px 20px;
-            font-size: 13px;
-            font-weight: bold;
-            font-family: inherit;
-            cursor: pointer;
-            border-radius: 4px;
-            text-transform: uppercase;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-            transition: all 0.2s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-bottom:hover {
-            background-color: #ffffff;
-            color: #000000;
-        }
-
         .btn-xem-ds {
             color: #0000ff;
             cursor: pointer;
@@ -232,236 +122,61 @@
             color: #ff0000;
         }
 
-        /* MODAL KHUNG CHUNG */
-        .modal-payment, .modal-danh-sach { 
-            display: none; 
-            position: fixed; 
-            top: 0; left: 0; 
-            width: 100%; height: 100%; 
-            background-color: rgba(0,0,0,0.5); 
-            z-index: 1000; 
-            justify-content: center; 
-            align-items: center; 
-        }
-
-        .modal-content { 
-            background-color: #ffffff; 
-            border: 2px solid #000000; 
-            border-radius: 6px; 
-            padding: 25px; 
-            width: 95%; 
-            max-width: 420px; 
-            text-align: center; 
-            position: relative; 
-            box-sizing: border-box;
+        /* MODAL DANH SÁCH SINH VIÊN */
+        .modal-danh-sach {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
         }
 
         .modal-content-ds {
-            background-color: #ffffff; 
-            border: 2px solid #000000; 
-            border-radius: 6px; 
-            padding: 20px; 
-            width: 95%; 
-            max-width: 550px; 
-            text-align: center; 
-            position: relative; 
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 6px;
+            padding: 20px;
+            width: 95%;
+            max-width: 550px;
+            text-align: center;
+            position: relative;
             box-sizing: border-box;
         }
 
-        .modal-title { 
-            font-size: 1.2rem; 
-            font-weight: 700; 
-            margin-top: 0; 
-            margin-bottom: 5px; 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .modal-price { 
-            font-size: 1.5rem; 
-            font-weight: 800; 
-            margin-bottom: 20px; 
-            color: #000000; 
+        .spinner-lg {
+            border: 2px solid #ccc;
+            border-top: 2px solid #000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            width: 24px;
+            height: 24px;
+            margin: 0 auto 8px auto;
         }
 
-        .contact-box {
-            margin: 20px 0;
-            padding: 15px;
-            border: 1px dashed #000000;
-            border-radius: 6px;
-            background-color: #fafafa;
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
-        .contact-box p {
-            margin: 0 0 12px 0;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #333333;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .fb-link, .discord-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.95rem;
-            transition: transform 0.2s ease;
-        }
-
-        .fb-link { color: #1877f2; }
-        .discord-link { color: #5865F2; }
-
-        .fb-link:hover, .discord-link:hover {
-            transform: scale(1.05);
-            text-decoration: underline;
-        }
-
-        .social-icon {
-            width: 22px;
-            height: 22px;
-        }
-
-        .tab-buttons { 
-            display: flex; 
-            border-bottom: 2px solid #000000; 
-            margin-bottom: 20px; 
-        }
-
-        .tab-btn { 
-            font-family: inherit; 
-            flex: 1; 
-            padding: 10px 5px; 
-            background: none; 
-            border: none; 
-            font-weight: 700; 
-            cursor: pointer; 
-            font-size: 0.9rem; 
-        }
-
-        .tab-btn.active { 
-            background-color: #000000; 
-            color: #ffffff; 
-        }
-
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-
-        .qr-img { 
-            width: 200px; 
-            height: 200px; 
-            border: 1px solid #ccc; 
-            margin: 0 auto 10px auto; 
-            display: block;
-        }
-
-        .status-payment { 
-            font-size: 0.85rem; 
-            color: #555555; 
-            margin: 10px 0 0 0; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 8px; 
-        }
-
-        .spinner, .spinner-lg { 
-            border: 2px solid #ccc; 
-            border-top: 2px solid #000; 
-            border-radius: 50%; 
-            animation: spin 1s linear infinite; 
-        }
-        .spinner { width: 14px; height: 14px; }
-        .spinner-lg { width: 24px; height: 24px; margin: 0 auto 8px auto; }
-
-        @keyframes spin { 
-            0% { transform: rotate(0deg); } 
-            100% { transform: rotate(360deg); } 
-        }
-
-        .credit-form input { 
-            font-family: inherit; 
-            width: 100%; 
-            padding: 10px; 
-            margin: 8px 0; 
-            border: 1px solid #000000; 
-            border-radius: 4px; 
-            box-sizing: border-box; 
-            font-size: 0.9rem; 
-        }
-
-        .card-number-wrapper { position: relative; width: 100%; }
-
-        .card-logos { 
-            position: absolute; 
-            right: 12px; 
-            top: 50%; 
-            transform: translateY(-50%); 
-            display: flex; 
-            gap: 6px; 
-            pointer-events: none; 
-            align-items: center; 
-        }
-
-        .card-logo-img { 
-            height: 20px; 
-            width: auto; 
-            opacity: 0.15; 
-            transition: opacity 0.2s ease; 
-        }
-
-        .card-logo-img.active { opacity: 1; }
-
-        .btn-submit-pay { 
-            font-family: inherit; 
-            width: 100%; 
-            padding: 12px 0; 
-            background-color: #000000; 
-            color: #ffffff; 
-            border: none; 
-            border-radius: 4px; 
-            font-weight: 700; 
-            cursor: pointer; 
-            margin-top: 10px; 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
-        }
-
-        .close-modal-btn { 
-            position: absolute; 
-            top: 10px; 
-            right: 15px; 
-            font-size: 1.5rem; 
-            font-weight: 700; 
-            cursor: pointer; 
-        }
-
-        .back-modal-btn { 
-            position: absolute; 
-            top: 12px; 
-            left: 15px; 
-            font-size: 1.1rem; 
-            font-weight: 700; 
-            cursor: pointer; 
-            background: none; 
-            border: none; 
-            color: #000000; 
-        }
-
-        .payment-timer { 
-            font-size: 0.9rem; 
-            color: #000000; 
-            font-weight: 700; 
-            margin-bottom: 15px; 
-            letter-spacing: 1px; 
+        .close-modal-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .loading-container {
@@ -482,21 +197,9 @@
 <body>
 
     <!-- THẺ HIỂN THỊ TUẦN HỌC HIỆN TẠI -->
-    <div class="hien-thi-tuan-hien-tai" id="txtTuanHienTai">Đang tính tuần học...</div>
+    <div class="hien-thi-tuan-hien-tai" id="txtTuanHienTai">Tuần học: --</div>
 
     <h2>VDUT - TKB</h2>
-
-    <div class="khu-vuc-bo-loc">
-        <button class="btn-toggle-bo-loc" id="btnToggleBoLoc" onclick="toggleKhungBoLoc()">▲ Thu gọn</button>
-
-        <div id="noiDungBoLoc">
-            <!-- CHỌN NHÓM -->
-            <div class="dong-loc" id="khu-vuc-nhom">
-                <label class="tieu-de-loc">Chọn Nhóm:</label>
-                <div class="danh-sach-checkbox-nhom" id="container-checkbox-nhom"></div>
-            </div>
-        </div>
-    </div>
 
     <div class="cot-trai">
         <table border="1" cellpadding="3" cellspacing="0" width="100%" bgcolor="#FFFFFF" bordercolor="#000000">
@@ -535,20 +238,12 @@
 
     <div class="xoa-float"></div>
 
-    <div class="cum-nut-goc-phai">
-        <a href="tkb.html" class="btn-bottom">TẠO THỜI KHÓA BIỂU</a>
-        <div class="btn-wrapper">
-            <span class="badge-premium">PREMIUM</span>
-            <button class="btn-bottom" onclick="openFeaturesModal()">TRA CỨU LỚP HỌC PHẦN</button>
-        </div>
-    </div>
-
-    <!-- MODAL GIẢ VỜ TẢI DANH SÁCH SINH VIÊN -->
+    <!-- MODAL DANH SÁCH SINH VIÊN -->
     <div class="modal-danh-sach" id="danhSachModal">
         <div class="modal-content-ds">
             <span class="close-modal-btn" onclick="closeDanhSachModal()">&times;</span>
             <div class="modal-title" style="margin-bottom: 12px;">DANH SÁCH SINH VIÊN LỚP HỌC PHẦN</div>
-            
+
             <table border="1" cellpadding="5" cellspacing="0" width="100%" bgcolor="#FFFFFF" bordercolor="#000000">
                 <thead>
                     <tr bgcolor="#E0E0E0">
@@ -573,74 +268,6 @@
         </div>
     </div>
 
-    <!-- MODAL THANH TOÁN PREMIUM -->
-    <div class="modal-payment" id="paymentModal">
-        <div class="modal-content">
-            <span class="close-modal-btn" onclick="closePaymentModal()">&times;</span>
-            
-            <div id="viewFeatures">
-                <div class="modal-title">GÓI VDUT PREMIUM</div>
-                <div class="modal-price" style="margin-top: 5px;">100.000 đ</div>
-                
-                <div class="contact-box">
-                    <p>Liên hệ để biết thêm thông tin chi tiết các chức năng:</p>
-                    <div class="contact-links">
-                        <a href="https://j2c.cc/admin" target="_blank" class="fb-link">
-                            <svg class="social-icon" viewBox="0 0 24 24" fill="#1877f2">
-                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                            </svg>
-                            <span>Facebook</span>
-                        </a>
-
-                        <a href="https://discord.com/users/1159652891284492309" target="_blank" class="discord-link">
-                            <svg class="social-icon" viewBox="0 0 24 24" fill="#5865F2">
-                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.07 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                            </svg>
-                            <span>Discord</span>
-                        </a>
-                    </div>
-                </div>
-
-                <button class="btn-submit-pay" onclick="goToPaymentMethods()">Đăng Ký Gói</button>
-            </div>
-
-            <div id="viewPayment" style="display: none;">
-                <button class="back-modal-btn" onclick="backToFeatures()">&larr;</button>
-                <div class="modal-title">ĐĂNG KÝ VDUT PREMIUM</div>
-                <div class="payment-timer" id="paymentCountdown">Thời gian thanh toán còn lại: 10:00</div>
-                <div class="modal-price">100.000 đ</div>
-                
-                <div class="tab-buttons">
-                    <button class="tab-btn active" id="btnTabQr" onclick="switchTab('qr')">VietQR</button>
-                    <button class="tab-btn" id="btnTabCard" onclick="switchTab('card')">Thẻ Ngân Hàng (CARD)</button>
-                </div>
-                
-                <div class="tab-content active" id="contentQr">
-                    <img class="qr-img" id="imgVietQR" src="" alt="Mã VietQR">
-                    <div class="status-payment"><div class="spinner"></div><span>Đang chờ quét mã...</span></div>
-                </div>
-                
-                <div class="tab-content" id="contentCard">
-                    <form class="credit-form" onsubmit="validateAndPayCard(event)">
-                        <div class="card-number-wrapper">
-                            <input type="text" id="cardNumberInput" placeholder="Số thẻ" maxlength="19" required oninput="handleCardNumberInput(this)">
-                            <div class="card-logos">
-                                <img class="card-logo-img" id="logoVisa" src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
-                                <img class="card-logo-img" id="logoMastercard" src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
-                            </div>
-                        </div>
-                        <div style="display: flex; gap: 10px;">
-                            <input type="text" placeholder="MM/YY" maxlength="5" required id="cardExpiryInput" oninput="handleCardExpiryInput(this)">
-                            <input type="password" placeholder="CVC" maxlength="4" required id="cardCvcInput">
-                        </div>
-                        <input type="text" placeholder="Tên chủ thẻ" required id="cardNameInput" oninput="this.value = this.value.toUpperCase()">
-                        <button type="submit" class="btn-submit-pay">Thanh Toán Ngay</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- DÙNG FILE DATA.JS VÀ LICHTUAN.JS -->
     <script src="data.js"></script>
     <script src="lichtuan.js"></script>
@@ -653,7 +280,6 @@ var gioHoc = {
 
 var danhSachMonHoc = [];
 var listIdDaChon = [];
-var listNhomDuocChon = [];
 var timerLoadingDanhSach = null;
 
 var mauBangPastel = ['#f0fdf4', '#f0f9ff', '#fff7ed', '#fdf4ff', '#fef2f2', '#fefce8', '#f5f3ff'];
@@ -669,19 +295,6 @@ function getMauNhomTkb(nhomNum) {
     var num = parseInt(nhomNum) || 0;
     var index = Math.abs(num) % mauTkbPastel.length;
     return mauTkbPastel[index];
-}
-
-function toggleKhungBoLoc() {
-    var noiDung = document.getElementById("noiDungBoLoc");
-    var btn = document.getElementById("btnToggleBoLoc");
-
-    if (noiDung.style.display === "none") {
-        noiDung.style.display = "block";
-        btn.innerText = "▲ Thu gọn";
-    } else {
-        noiDung.style.display = "none";
-        btn.innerText = "▼ Mở rộng";
-    }
 }
 
 function layTenNhomCon(mon) {
@@ -732,16 +345,16 @@ function rutGonTenMon(tenMon) {
     return tenMon.replace("(Blended learning)", "").trim();
 }
 
-function khoiTaoBoLoc() {
-    var srcData = (typeof danhSachLop !== 'undefined') ? danhSachLop : ((typeof dataGoc !== 'undefined') ? dataGoc : []);
-    if (srcData.length === 0) return;
+function napDuLieuLopHocPhan() {
+    var srcData = (typeof danhSachLop !== 'undefined' && Array.isArray(danhSachLop))
+        ? danhSachLop
+        : ((typeof dataGoc !== 'undefined' && Array.isArray(dataGoc)) ? dataGoc : []);
 
     danhSachMonHoc = [];
-    var dsNhom = [];
 
     for (var i = 0; i < srcData.length; i++) {
-        var item = srcData[i];
-        
+        var item = srcData[i] || {};
+
         var maLopVal = item.maLop || item.malop || "";
         var tenVal = item.tenHP || item.ten || "";
         var tuanVal = item.tuanHoc || item.tuan || "-";
@@ -770,34 +383,7 @@ function khoiTaoBoLoc() {
             chiTietTkb: docChuoiTKB(tkbVal),
             tenChuan: rutGonTenMon(tenVal)
         });
-
-        if (dsNhom.indexOf(nhomVal) === -1) {
-            dsNhom.push(nhomVal);
-        }
     }
-
-    dsNhom.sort(function(a, b){ return a.localeCompare(b); });
-
-    var containerNhom = document.getElementById("container-checkbox-nhom");
-    var htmlCheckbox = '';
-    for (var n = 0; n < dsNhom.length; n++) {
-        var nhomStr = dsNhom[n];
-        var isChecked = (listNhomDuocChon.indexOf(nhomStr) !== -1) ? 'checked' : '';
-        htmlCheckbox += '<label class="item-nhom-checkbox">' +
-            '<input type="checkbox" value="' + nhomStr + '" ' + isChecked + ' onchange="capNhatNhomDuocChon()"> Nhóm ' + nhomStr +
-            '</label>';
-    }
-
-    containerNhom.innerHTML = htmlCheckbox;
-}
-
-function capNhatNhomDuocChon() {
-    listNhomDuocChon = [];
-    var checkboxes = document.querySelectorAll("#container-checkbox-nhom input[type='checkbox']:checked");
-    for (var i = 0; i < checkboxes.length; i++) {
-        listNhomDuocChon.push(checkboxes[i].value);
-    }
-    renderDanhSachMon();
 }
 
 function kiemTraTrungLich(mon1, mon2) {
@@ -850,7 +436,7 @@ function renderTKB() {
                     if (oCuaXoa) oCuaXoa.parentNode.removeChild(oCuaXoa);
                 }
                 oBatDau.rowSpan = soTietHop;
-                
+
                 var mauNhom = getMauNhomTkb(mon.nhom);
                 oBatDau.innerHTML = '<div class="the-mon-hoc" style="background-color: ' + mauNhom + ';">' +
                     '<b>' + mon.ten + '</b><br>' +
@@ -867,15 +453,8 @@ function renderDanhSachMon() {
     var bodyDanhSach = document.getElementById('body-danh-sach');
     bodyDanhSach.innerHTML = '';
 
-    var danhSachHienThi = [];
-    if (listNhomDuocChon.length > 0) {
-        for (var i = 0; i < danhSachMonHoc.length; i++) {
-            var mon = danhSachMonHoc[i];
-            if (listNhomDuocChon.indexOf(mon.nhom) !== -1) {
-                danhSachHienThi.push(mon);
-            }
-        }
-    }
+    // Luôn lấy tất cả lớp học phần
+    var danhSachHienThi = danhSachMonHoc.slice();
 
     danhSachHienThi.sort(function(a, b) {
         if (a.nhom !== b.nhom) {
@@ -883,6 +462,11 @@ function renderDanhSachMon() {
         }
         return a.ten.localeCompare(b.ten);
     });
+
+    if (danhSachHienThi.length === 0) {
+        bodyDanhSach.innerHTML = '<tr><td colspan="8" align="center">Không có dữ liệu lớp học phần (kiểm tra file data.js)</td></tr>';
+        return;
+    }
 
     var listMonSelectedObj = [];
     for (var i = 0; i < danhSachMonHoc.length; i++) {
@@ -955,4 +539,57 @@ function clickChonMon(idMon) {
 
 function giaVoXemDanhSach() {
     document.getElementById("danhSachModal").style.display = "flex";
-    if (timerLoadingDanhSach) clearTimeout(timerLoading
+    if (timerLoadingDanhSach) clearTimeout(timerLoadingDanhSach);
+}
+
+function closeDanhSachModal() {
+    document.getElementById("danhSachModal").style.display = "none";
+}
+
+// Tính và cập nhật tuần học an toàn, tránh bị kẹt ở "Đang tính tuần học..."
+function capNhatTuanHocAnToan() {
+    var el = document.getElementById("txtTuanHienTai");
+    if (!el) return;
+
+    try {
+        // Nếu lichtuan.js có hàm tính tuần riêng thì ưu tiên gọi
+        if (typeof window.tinhTuanHienTai === "function") {
+            var kq = window.tinhTuanHienTai();
+            if (kq) {
+                el.textContent = String(kq).indexOf("Tuần") === 0 ? kq : ("Tuần học: " + kq);
+                return;
+            }
+        }
+
+        // Nếu lichtuan.js đã tự điền nội dung hợp lệ (không còn "Đang tính tuần học...") thì giữ nguyên
+        if (el.textContent && el.textContent.indexOf("Đang tính") === -1 && el.textContent !== "Tuần học: --") {
+            return;
+        }
+
+        // Tính tuần theo ISO week nếu không có mốc ngày học kỳ cụ thể
+        var now = new Date();
+        var utcDate = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+        var dayNum = utcDate.getUTCDay() || 7;
+        utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNum);
+        var yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
+        var weekNo = Math.ceil((((utcDate - yearStart) / 86400000) + 1) / 7);
+
+        el.textContent = "Tuần " + weekNo + " (" + now.toLocaleDateString("vi-VN") + ")";
+    } catch (e) {
+        el.textContent = "Tuần học: Không xác định";
+    }
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+    try {
+        napDuLieuLopHocPhan();
+        renderDanhSachMon();
+        renderTKB();
+    } catch (err) {
+        console.error("Lỗi khi khởi tạo bảng lớp học phần:", err);
+    }
+    capNhatTuanHocAnToan();
+});
+</script>
+</body>
+</html>
