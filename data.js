@@ -423,4 +423,3 @@ const danhSachLop = [
         "lichHoc": "Thứ 7: 4-5,B106",
         "giangVien": "Võ Duy Phúc"
     }
-];
